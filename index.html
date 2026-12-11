@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>RKKCS X神社 〜落としたX、ここで探そう。〜</title>
+<meta name="description" content="デッカイギ2027 RKKCSブース「RKKCS X神社」。Xみくじのお題に答えて、あなたのXを奉納しよう。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#C8372D;--wine-d:#8E1E12;--shu:#D9452B;--washi:#FBF6EE;--gold:#E7C77A;--wood:#E9D3A8;--ink:#2A1A12;
+  --brush:'Yuji Syuku','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#a52a18}
+html,body{color:#fff;font-family:var(--sans);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:transparent}
+body:before{content:"";position:fixed;inset:8px;border:1.5px solid rgba(231,199,122,.75);pointer-events:none;z-index:50}
+body:after{content:"";position:fixed;inset:12px;border:.6px solid rgba(231,199,122,.45);pointer-events:none;z-index:50}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px 120px}
+header{padding:22px 0 6px;text-align:center;cursor:pointer}
+header svg{width:60px;height:auto;display:block;margin:0 auto 6px}
+header .b{font-family:var(--brush);font-size:26px;letter-spacing:.12em;color:var(--gold)}
+header .s{font-size:12px;letter-spacing:.16em;color:#fdeedf;margin-top:4px}
+h1{font-family:var(--brush);font-weight:400;font-size:23px;color:var(--gold);text-align:center;margin:16px 0 4px;letter-spacing:.12em}
+.sub{text-align:center;font-size:12px;color:#fdeedf;margin-bottom:12px;line-height:1.6}
+.sub b{color:var(--gold);font-size:15px}
+.views{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 10px}
+.view{border:1.5px solid rgba(231,199,122,.6);background:rgba(60,4,30,.2);color:#fdeedf;border-radius:12px;padding:9px 0;font:900 14px var(--sans);cursor:pointer}
+.view.on{background:var(--gold);color:var(--wine-d);border-color:var(--gold)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid rgba(231,199,122,.5);color:#fdeedf;background:transparent;border-radius:999px;padding:6px 14px;font:700 13px var(--sans);cursor:pointer}
+.tab.on{background:var(--gold);color:var(--wine-d);border-color:var(--gold)}
+.list{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){.list{grid-template-columns:1fr 1fr}}
+.ema{position:relative;aspect-ratio:800/588;container-type:inline-size;background:url(ema.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 6px 10px rgba(40,0,0,.45));animation:in .45s ease both;color:var(--ink)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ema .bd{position:absolute;left:10.5%;right:10.5%;top:42%;bottom:8%;display:flex;flex-direction:column;overflow:hidden}
+.ema .hd{display:flex;align-items:center;gap:1.6cqw;min-width:0}
+.ema .tag{flex:none;font-size:2.7cqw;font-weight:900;color:#fff;background:var(--wine);padding:.3cqw 1.4cqw;border-radius:.6cqw}
+.ema .tag.sg{background:var(--gold);color:var(--wine-d)}
+.ema .mine{flex:none;font-size:2.3cqw;font-weight:900;color:var(--wine-d);border:1px solid var(--wine-d);padding:.1cqw 1cqw;border-radius:.6cqw}
+.ema .q{flex:1;min-width:0;font-size:2.5cqw;color:#6b4a2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ema .a{flex:1;min-height:0;margin-top:1.4cqw;font-family:var(--brush);font-size:6.2cqw;line-height:1.42;overflow:hidden;overflow-wrap:anywhere;word-break:auto-phrase}
+.ema .a.l1{font-size:5cqw}
+.ema .a.l2{font-size:4.1cqw;word-break:normal}
+.ema .ft{display:flex;align-items:center;justify-content:space-between;margin-top:.6cqw}
+.ema .t{font-size:2.4cqw;color:#8a6a4a}
+.ema .lk{font-size:3.2cqw;padding:.5cqw 2.2cqw .5cqw 1.8cqw;gap:1cqw;border-width:1px}
+.ema .lk .h{font-size:3.8cqw}
+.rank{position:absolute;top:27%;left:1.5%;z-index:2;width:9cqw;height:9cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 4cqw var(--sans);color:#fff;background:#8a6a4a;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.rank.r1{background:linear-gradient(180deg,#F3DDA0,#C9A55A);color:var(--wine-d)}.rank.r2{background:linear-gradient(180deg,#eee,#b5b5b5);color:#333}.rank.r3{background:linear-gradient(180deg,#e7b48a,#b07040)}
+.lk{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(163,25,91,.45);background:rgba(255,255,255,.55);color:var(--wine);border-radius:999px;padding:4px 12px 4px 10px;font:900 14px var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lk .h{font-size:17px;line-height:1;transition:transform .2s}
+.lk.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.lk.pop .h{transform:scale(1.35)}
+.lk:disabled{opacity:.6}
+#toast{white-space:pre-line;width:max-content;position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:88vw;background:rgba(60,10,20,.92);color:#fff;font:700 14px/1.6 var(--sans);padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{text-align:center;color:#fdeedf;font-size:14px;padding:40px 0;line-height:1.7}
+.sbtn{grid-column:1/-1;display:flex;align-items:center;gap:8px;border:1.5px solid rgba(231,199,122,.6);background:rgba(255,250,240,.92);color:#8a6a55;border-radius:12px;padding:10px 14px;font:700 14px var(--sans);cursor:pointer;text-align:left}
+.sbtn svg,.sform svg{flex:none}
+.sform{display:flex;gap:8px;margin:6px 0 10px}
+.sform .sin{flex:1;display:flex;align-items:center;gap:8px;background:#fffaf0;border:2px solid var(--gold);border-radius:12px;padding:0 12px}
+.sform input{flex:1;min-width:0;border:0;background:transparent;font:700 16px var(--sans);color:#3a1a10;padding:12px 0;outline:none}
+.sform button{flex:none;border:0;border-radius:12px;background:var(--gold);color:var(--wine-d);font:900 15px var(--sans);padding:0 18px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid rgba(231,199,122,.6);background:transparent;color:#fdeedf;border-radius:999px;padding:5px 12px;font:700 13px var(--sans);cursor:pointer}
+.sinfo{color:#fdeedf;font:700 14px var(--sans);margin:4px 0 10px;text-align:center}
+.more{display:block;margin:18px auto 0;border:1px solid rgba(231,199,122,.6);background:transparent;color:var(--gold);border-radius:999px;padding:10px 28px;font:700 14px var(--sans);cursor:pointer}
+.note{font-size:11.5px;line-height:1.7;color:#f2cdb8;margin-top:10px;text-align:center}
+.fab{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(86vw,420px);text-align:center;background:var(--gold);color:var(--wine-d);border:2px solid #F3DDA0;z-index:60;
+  border-radius:999px;padding:14px 0;font:900 16px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.45);letter-spacing:.06em;cursor:pointer}
+.kuji{background:#FBF6EE;color:var(--ink);border-radius:10px;padding:18px 16px;border-top:8px solid var(--wine);text-align:center;margin-top:8px}
+.kuji .no{font-size:12px;font-weight:900;color:var(--wine);letter-spacing:.15em}
+.kuji .x{display:inline-block;margin-top:6px;font-size:12px;font-weight:900;color:#fff;background:var(--wine);padding:2px 10px;border-radius:3px}
+.kuji .x.sg{background:var(--gold);color:var(--wine-d)}
+.kuji .main{margin-top:12px;font-family:var(--brush);font-size:20px;line-height:1.55;word-break:auto-phrase}
+.kuji .odai{margin-top:10px;border-top:1px dashed rgba(163,25,91,.4);padding-top:10px;font-weight:700;font-size:15px;line-height:1.6;color:var(--wine-d);word-break:auto-phrase}
+.pick{display:grid;gap:10px;margin-top:8px}
+.pick button{display:block;width:100%;text-align:left;background:#FBF6EE;color:var(--ink);border:0;border-left:6px solid var(--wine);border-radius:8px;padding:12px 14px;font:700 14px/1.6 var(--sans);cursor:pointer}
+.pick button small{display:block;font-size:11px;color:var(--wine);font-weight:900;margin-bottom:2px}
+label.lb{display:block;font-size:13px;font-weight:700;color:#fdeedf;margin:16px 0 6px}
+textarea{width:100%;min-height:120px;resize:vertical;border-radius:10px;border:2px solid rgba(231,199,122,.6);background:#fff;color:var(--ink);font:500 16px/1.6 var(--sans);padding:12px}
+.cnt{text-align:right;font-size:12px;color:#f2cdb8;margin-top:4px}.cnt.over{color:#ff9b9b}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:15px 0;font:900 16px var(--sans);margin-top:14px;cursor:pointer;text-decoration:none;letter-spacing:.06em}
+.btn.p{background:var(--gold);color:var(--wine-d);border:2px solid #F3DDA0}
+.btn.p:disabled{opacity:.5}
+.btn.x{background:#000;color:#fff}
+.btn.g{background:transparent;color:var(--gold);border:1px solid rgba(231,199,122,.6)}
+.err{color:#ff9b9b;font-size:13px;margin-top:10px;min-height:1em;text-align:center}
+.done{text-align:center}
+.done .stamp{font-family:var(--brush);font-size:40px;color:var(--gold);letter-spacing:.4em;margin:10px 0 10px}
+.done p{font-size:13px;line-height:1.8;color:#fdeedf}
+footer{text-align:center;font-size:11px;color:rgba(255,255,255,.65);margin-top:28px;line-height:1.9}
+footer a{color:var(--gold)}
+[hidden]{display:none!important}
+.promoTop,.promoBot{margin:6px 0 12px}
+.promoBot{margin-top:18px}
+.promoTop .promo,.promoBot .promo{margin:0}
+.views .view{font-size:13px;padding:9px 0}
+.ema .lkv{font:900 3.4cqw var(--sans);color:var(--wine);background:rgba(255,255,255,.6);border:1px solid rgba(200,55,45,.45);border-radius:999px;padding:.6cqw 2.6cqw}
+#mineSub b{font-size:22px;color:var(--gold)}
+
+.promo{grid-column:1/-1;display:block;width:100%;margin:4px 0;border:2px solid var(--gold);border-radius:14px;cursor:pointer;
+  background:linear-gradient(180deg,#FFFCF5,#F3EADB);color:var(--wine);padding:14px 12px;text-align:center;box-shadow:0 6px 14px rgba(80,10,0,.3);font-family:var(--sans)}
+.promo .p1{display:block;font-size:13px;font-weight:700;color:var(--wine-d)}
+.promo .p2{display:block;font-family:var(--brush);font-size:23px;letter-spacing:.1em;margin:0 0 8px}
+.promo .p3{display:inline-block;font-size:13px;font-weight:900;color:#fff;background:var(--wine);border-radius:999px;padding:5px 18px}
+
+/* 雲がゆっくり漂う（左右に少しだけ） */
+@keyframes drift{from{translate:-10px 0}to{translate:12px 0}}
+#clouds img,header .hc{animation:drift 14s ease-in-out infinite alternate}
+#clouds .c2{animation-duration:17s;animation-delay:-5s}#clouds .c3{animation-duration:19s;animation-delay:-9s}#clouds .c4{animation-duration:15s;animation-delay:-3s}
+header .hc.r{animation-duration:16s;animation-delay:-7s}
+@media (prefers-reduced-motion:reduce){#clouds img,header .hc{animation:none}}
+
+/* ---- 正月：紅白・金の雲・しめ縄・青海波 ---- */
+#clouds{position:fixed;inset:0;z-index:0;pointer-events:none}
+#clouds img{position:absolute;width:min(56vw,330px);opacity:.9;filter:drop-shadow(0 3px 6px rgba(60,5,0,.35))}
+#clouds .c1{left:-24vw;top:40vh}#clouds .c2{right:-26vw;top:58vh;transform:scaleX(-1)}
+#clouds .c3{left:-14vw;bottom:-1vh;width:min(44vw,260px)}#clouds .c4{right:-22vw;bottom:16vh;transform:scaleX(-1)}
+header .hc{position:absolute;bottom:5%;width:52%;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(60,5,0,.4))}
+header .hc.l{left:-10%}header .hc.r{right:-8%;width:40%;transform:scaleX(-1)}
+body.compact header .hc{display:none}
+.shime{margin:-6px -22px 0;line-height:0}
+.shime img{width:100%;height:auto;display:block}
+h1{color:var(--wine);background:linear-gradient(180deg,#FFFCF5,#F3EADB);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  margin:0 -22px 10px;padding:9px 0 7px;text-shadow:none;box-shadow:0 4px 10px rgba(80,10,0,.25)}
+.shime + h1{margin-top:-4px}
+.view.on,.tab.on{background:var(--washi);color:var(--wine);border-color:var(--washi)}
+.view{background:rgba(90,12,4,.4)}
+.tab{background:rgba(90,12,4,.3)}
+
+.ema .hn{border:1px solid rgba(110,15,59,.55);background:rgba(255,255,255,.6);color:var(--wine-d);border-radius:999px;font:900 2.7cqw var(--sans);padding:.7cqw 2.4cqw;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{padding-bottom:40px}
+
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.wrap{position:relative;z-index:1}
+.fx{position:absolute;top:-40px;font-family:'Times New Roman',serif;font-weight:700;color:#FFE7A8;
+  text-shadow:0 0 3px rgba(255,214,120,.7),0 1px 1px rgba(120,60,0,.4);will-change:transform,opacity;
+  animation:fxfall linear infinite}
+.fx i{display:block;font-style:normal;animation:fxsway ease-in-out infinite alternate}
+@keyframes fxfall{0%{transform:translateY(-40px);opacity:0}10%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translateY(calc(100vh + 60px));opacity:0}}
+@keyframes fxsway{from{transform:translateX(-14px) rotate(-18deg)}to{transform:translateX(14px) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+
+#bgl{position:fixed;inset:0;z-index:-1;background:#a52a18 url(bg.jpg) center/cover no-repeat}
+#bgl:before{content:"";position:absolute;inset:0;z-index:1;background:url(seigaiha.png) 0 0/80px 40px repeat;opacity:.07}
+#bgl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(222,74,42,.52) 0%,rgba(200,52,30,.78) 45%,rgba(150,30,16,.9) 100%)}
+header{padding:16px 0 0;margin:0 -22px;text-align:center;cursor:pointer;position:relative}
+.hero{display:block;width:100%;height:auto;max-height:72vh;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+body.compact .hero{height:170px;object-fit:cover;object-position:50% 0}
+h1,.sub,.note,label.lb,.done p,.empty{text-shadow:0 1px 6px rgba(50,0,0,.6)}
+.view{background:rgba(70,5,8,.45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.tab{background:rgba(70,5,8,.35)}
+.tab.on{background:var(--gold)}
+h1{margin-top:4px}
+
+</style>
+</head>
+<body>
+<div id="bgl" aria-hidden="true"></div>
+<div id="clouds" aria-hidden="true"><img class="c1" src="cloud2.webp" alt=""><img class="c2" src="cloud1.webp" alt=""><img class="c3" src="cloud3.webp" alt=""><img class="c4" src="cloud2.webp" alt=""></div>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <header id="home"><img class="hero" src="hero.jpg" width="900" height="1004" alt="RKKCS X神社　落としたX、ここで探そう。"><img class="hc l" src="cloud1.webp" alt=""><img class="hc r" src="cloud3.webp" alt=""></header>
+
+  <!-- 一覧 -->
+  <section id="vList">
+    <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
+    <h1>みんなの探したX</h1>
+    <div class="sub" id="sub">気になるXに♡を。<br>「このお題で奉納」から、あなたのXも奉納できます。</div>
+    <div class="views"><button class="view on" data-v="new">新しい順</button><button class="view" data-v="like">♥ いいね順</button><button class="view" data-go="mine">あなたの奉納</button><button class="sbtn" data-go="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>キーワードでXをさがす（例：決裁、会議）</span></button></div>
+    <div class="promoTop"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="list" id="list"><div class="empty">読み込み中…</div></div>
+    <button class="more" id="more" hidden>もっと見る</button>
+    <div class="promoBot"></div>
+    <div class="note">♡は1つの投稿に1回、1分間に5件まで押せます。押し間違えたら、もう一度押すと取り消せます。<br>新しい奉納といいねは、1〜2分ほどで反映されます。</div>
+  </section>
+
+  <!-- あなたの奉納 -->
+  <section id="vMine" hidden>
+    <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
+    <h1>あなたの奉納</h1>
+    <div class="sub" id="mineSub">このスマホで奉納したXと、ついた♡の数です</div>
+    <div class="list" id="mineList"></div>
+    <div class="note">この端末のブラウザに記録しています。別のスマホやブラウザで奉納したXは表示されません。<br>新しい奉納と♡は、1〜2分ほどで反映されます。</div>
+    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+  </section>
+
+  <!-- さがす -->
+  <section id="vSearch" hidden>
+    <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
+    <h1>Xをさがす</h1>
+    <div class="sub">「こんなX、ほかの人も探してる？」<br>キーワードで、これまでの奉納をさがせます</div>
+    <form class="sform" id="sForm" role="search"><label class="sin"><svg width="18" height="18" viewBox="0 0 24 24" style="color:#b08a60" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="sQ" type="search" maxlength="40" placeholder="例：決裁　会議" enterkeyhint="search" autocomplete="off" aria-label="キーワード"></label><button type="submit">さがす</button></form>
+    <div class="chips" id="sChips"></div>
+    <div class="sinfo" id="sInfo"></div>
+    <div class="list" id="sList"></div>
+    <button class="more" id="sMore" hidden>もっと見る</button>
+    <div class="note">一覧に出ていない古い奉納も含めて、表示中のすべての奉納からさがします。<br>スペースで区切ると、すべての言葉を含むXをさがします。</div>
+    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+  </section>
+
+  <!-- お題を選ぶ -->
+  <section id="vPick" hidden>
+    <h1>お題を選ぶ</h1>
+    <div class="sub">こたえたいお題を選んでください</div>
+    <div class="pick" id="pick"></div>
+    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+  </section>
+
+  <!-- 投稿 -->
+  <section id="vPost" hidden>
+    <h1>あなたのXを奉納</h1>
+    <div class="kuji" id="kuji"></div>
+    <label class="lb" for="txt">あなたの探したX（5〜<span id="max">60</span>字）</label>
+    <textarea id="txt" maxlength="200" placeholder=""></textarea>
+    <div class="cnt" id="cnt">0 / 60</div>
+    <button class="btn p" id="send">奉納する</button>
+    <div class="err" id="err"></div>
+    <div class="note">お名前・メールアドレス・電話番号など、個人が特定できる内容は書かないでください。<br>不適切な内容は表示されないことがあります。</div>
+    <button class="btn g" id="backList" data-go="back" hidden>みんなの探したXに戻る</button>
+  </section>
+
+  <!-- 奉納完了 -->
+  <section id="vDone" hidden>
+    <div class="done">
+      <div class="stamp">奉納</div>
+      <p>奉納ありがとうございました。<br>あなたのXは、まもなくRKKCSブースのモニターに<br>絵馬として並びます。</p>
+      <div class="list" id="mineCard" style="margin-top:16px;text-align:left"></div>
+      <a class="btn p" id="toList" href="#">みんなの探したXを見る</a>
+      <button class="btn g" data-go="mine">あなたの奉納を見る</button>
+      <a class="btn x" id="share" target="_blank" rel="noopener">RKKCS X神社をXに投稿しよう</a>
+    </div>
+  </section>
+
+  <footer>
+    デッカイギ2027　RKKCSブース「RKKCS X神社」<br>
+    #デッカイギ　#RKKCSでXを拾った<br>
+    <a href="https://www.rkkcs.co.jp/" target="_blank" rel="noopener">株式会社RKKCS</a>
+  </footer>
+</div>
+
+
+<script>
+const DATA_URL = 'data.json';
+const MAX = 60;
+const XS = ['すべて', '制度', '組織', '業務', '風土', '文化', 'すごろく'];
+const PAGE = 30;
+const SITE = location.origin + location.pathname;
+const LIKE_WAIT = 1500;   // ♡を押し終わってから送るまでの待ち時間（ミリ秒）。連打・取り消しはまとめて1回だけ送る
+let D = { conf: null, master: [], items: [] }, cur = 'すべて', sort = 'new', shown = PAGE, postNo = null, postFromList = false;
+
+/* ---- 端末に保存（いいね・自分の奉納） ---- */
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+// いいねの状態：id -> { v:押している(1)/いない(0), s:最後に送った状態, r:サーバーに反映済みの状態, b:送ったときのサーバーの数 }
+let LIKED = store.get('xj3_like2', {});
+// この端末の目印（ランダムな文字列。個人を特定する情報ではありません）。同じ端末からの♡の二重カウントを防ぐ
+let DEV = store.get('xj3_dev', '');
+if (!/^[a-z0-9]{20}$/.test(DEV)) { const a = new Uint8Array(10); crypto.getRandomValues(a); DEV = Array.from(a, b => b.toString(36).padStart(2, '0').slice(-2)).join(''); store.set('xj3_dev', DEV); }
+// この端末で奉納したX（消さずに残す。最大100件）：[{no,text,ts}]
+let MYPOSTS = store.get('xj3_myposts', null);
+if (!MYPOSTS) { MYPOSTS = store.get('xj3_mine', []); store.set('xj3_myposts', MYPOSTS); }
+
+const $ = id => document.getElementById(id);
+function toast(msg) {
+  let t = $('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('show'), 3200);
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = ts => { const d = new Date(Number(ts) || ts); return isNaN(d) ? '' : (d.getMonth()+1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + ('0'+d.getMinutes()).slice(-2); };
+const kan = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
+
+/* ---- Googleフォームへ裏で送信（結果は返ってこないので、送れた前提で進める） ---- */
+function sendForm(url, fields) {
+  const body = new URLSearchParams(fields);
+  return fetch(url, { method: 'POST', mode: 'no-cors', body: body, keepalive: true });
+}
+
+/* ---- 画面切り替え（ブラウザの「戻る」に対応） ---- */
+function show(v) {
+  ['vList', 'vPick', 'vPost', 'vDone', 'vMine', 'vSearch'].forEach(id => $(id).hidden = (id !== v));
+  document.body.classList.toggle('compact', v !== 'vList');
+  requestAnimationFrame(() => fitEma());
+}
+// 画面の状態を URL と履歴に記録する。push=true なら「戻る」で前の画面に戻れる
+function nav(state, push) {
+  const url = state.v === 'post' ? '?no=' + state.no + (state.fl ? '&from=list' : '')
+            : state.v === 'pick' ? '?pick' : state.v === 'mine' ? '?mine' : state.v === 'search' ? '?search' : state.v === 'done' ? '?done' : SITE;
+  // 今の画面のスクロール位置を覚えておく（戻ったときに元の位置へ）
+  const curState = Object.assign({}, history.state || {}, { y: window.scrollY });
+  history.replaceState(curState, '', location.href);
+  if (push) history.pushState(state, '', url); else history.replaceState(state, '', url);
+  render_(state, 0);
+}
+function render_(st, y) {
+  st = st || { v: 'list' };
+  if (st.v === 'post' && st.no) { openPost(st.no, !!st.fl); }
+  else if (st.v === 'pick') { buildPick(); show('vPick'); }
+  else if (st.v === 'mine') { renderMine(); show('vMine'); }
+  else if (st.v === 'search') { show('vSearch'); openSearch(); }
+  else if (st.v === 'done') { show('vDone'); }
+  else { show('vList'); render(); }
+  window.scrollTo(0, y || 0);
+}
+window.addEventListener('popstate', e => { const st = e.state || stateFromUrl(); render_(st, st.y || 0); });
+function stateFromUrl() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('no')) return { v: 'post', no: q.get('no'), fl: q.get('from') === 'list' };
+  if (q.has('pick')) return { v: 'pick' };
+  if (q.has('mine')) return { v: 'mine' };
+  if (q.has('search')) return { v: 'search' };
+  if (q.has('done') && $('mineCard').innerHTML) return { v: 'done' };
+  return { v: 'list' };
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  e.preventDefault();
+  const g = b.dataset.go;
+  if (g === 'back') { history.back(); return; }
+  nav({ v: g === 'pick' || g === 'mine' || g === 'search' ? g : 'list' }, true);
+});
+$('home').onclick = () => { if (!$('vPost').hidden && !postFromList) return; nav({ v: 'list' }, true); };
+$('toList').onclick = e => { e.preventDefault(); nav({ v: 'list' }, true); };
+
+/* ---- いいね ---- */
+// 一覧（data.json）と検索用（all.json）のどちらからでも投稿を探す
+function findItem(id) { return D.items.find(i => i.id === id) || (ARCH && ARCH.find(i => i.id === id)); }
+function likeCount(it) {
+  const s = LIKED[it.id], base = it.likes || 0;
+  if (!s) return base;
+  return Math.max(0, base + s.v - s.r);
+}
+function isLiked(id) { return !!(LIKED[id] && LIKED[id].v); }
+const likeTimers = {};
+// ♡は1分間に5件まで（共感できるものを選んで押してもらうため。同じ上限をApps Script側でもかけています）
+const LIKE_PER_MIN = 5;
+let LIKELOG = store.get('xj3_likelog', []);
+function toggleLike(id) {
+  const it = findItem(id); if (!it) return;
+  const s = LIKED[id] || (LIKED[id] = { v: 0, s: 0, r: 0, b: it.likes || 0 });
+  const now = Date.now();
+  LIKELOG = LIKELOG.filter(x => now - x.t < 60e3);
+  if (!s.v && !s.s) {                      // 新しく♡を押す
+    if (LIKELOG.length >= LIKE_PER_MIN) return false;
+    LIKELOG.push({ id: id, t: now });
+  } else if (s.v && !s.s) {                // まだ送っていない♡を取り消す → 1件分もどす
+    LIKELOG = LIKELOG.filter(x => x.id !== id);
+  }
+  store.set('xj3_likelog', LIKELOG);
+  s.v = s.v ? 0 : 1;                       // 画面はすぐ切り替える
+  store.set('xj3_like2', LIKED);
+  clearTimeout(likeTimers[id]);           // 押し直しが続く間は送らない
+  likeTimers[id] = setTimeout(() => flushLike(id), LIKE_WAIT);
+}
+function flushLike(id) {
+  clearTimeout(likeTimers[id]); delete likeTimers[id];
+  const s = LIKED[id]; if (!s || !D.conf) return;
+  if (s.v === s.s) return;                // 押して戻しただけなら何も送らない
+  const it = findItem(id);
+  const c = D.conf.like;
+  const f = { [c.id]: id, [c.delta]: s.v > s.s ? '1' : '-1' };
+  if (c.dev) f[c.dev] = DEV;
+  sendForm(c.url, f).catch(() => {});
+  s.b = it ? (it.likes || 0) : s.b; s.s = s.v;
+  store.set('xj3_like2', LIKED);
+}
+function flushAll() { Object.keys(likeTimers).forEach(flushLike); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAll(); });
+window.addEventListener('pagehide', flushAll);
+// サーバーの数が変わったら、送った分は反映済みとみなす
+function syncLiked() {
+  Object.keys(LIKED).forEach(id => {
+    const s = LIKED[id], it = findItem(id);
+    if (!it) return;
+    if (s.r !== s.s && (it.likes || 0) !== s.b) s.r = s.s;
+    if (!s.v && !s.s && !s.r) delete LIKED[id];
+  });
+  store.set('xj3_like2', LIKED);
+}
+
+/* ---- 一覧 ---- */
+function allItems() {
+  const ids = new Set(D.items.map(i => i.text + '|' + i.no));
+  const MINE = MYPOSTS.filter(m => !ids.has(m.text + '|' + m.no) && Date.now() - m.ts < 3 * 3600e3);  // まだ反映されていない自分の奉納
+  const mine = MINE.map((m, i) => { const ms = D.master.find(x => x.no === String(m.no)) || {}; return { id: 'mine' + i, mine: true, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0 }; });
+  return mine.concat(D.items);
+}
+/* 絵馬の形は固定。文字があふれる場合だけ、文字を少しずつ小さくする */
+function fitEma(root) {
+  (root || document).querySelectorAll('.ema .a').forEach(el => {
+    el.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    while (el.scrollHeight > el.clientHeight + 1 && fs > 9 && n < 30) { fs -= 0.5; el.style.fontSize = fs + 'px'; n++; }
+  });
+}
+window.addEventListener('resize', () => fitEma());
+function lenCls(t) { const n = String(t || '').length; return n > 36 ? ' l2' : n > 20 ? ' l1' : ''; }
+const PROMO = '<button class="promo" data-go="pick"><span class="p2">ほかのお題でもXを奉納</span><span class="p3">お題を選ぶ ›</span></button>';
+function emaHTML(it, i) {
+  const sg = it.x === 'すごろく', lk = likeCount(it), on = isLiked(it.id);
+  const rk = sort === 'like' && i < 10 ? '<div class="rank' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</div>' : '';
+  return '<div class="ema' + (rk ? ' ranked' : '') + '">' + rk + '<div class="bd"><div class="hd">'
+    + '<span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(it.x) + 'のX') + '</span>'
+    + (it.mine ? '<span class="mine">反映待ち</span>' : '')
+    + '<div class="q">' + esc(it.odai) + '</div></div>'
+    + '<div class="a' + lenCls(it.text) + '">' + esc(it.text) + '</div>'
+    + '<div class="ft">' + (it.mine ? '<span class="t">' + fmt(it.ts) + '</span>' : '<button class="hn" data-no="' + esc(it.no) + '">このお題で奉納</button>')
+    + (it.mine ? '' : '<button class="lk' + (on ? ' on' : '') + '" data-id="' + esc(it.id) + '"><span class="h">' + (on ? '♥' : '♡') + '</span><span>' + lk + '</span></button>')
+    + '</div></div></div>';
+}
+function renderMine() {
+  const byKey = {};
+  D.items.forEach(i => { (byKey[i.text + '|' + i.no] = byKey[i.text + '|' + i.no] || []).push(i); });
+  const used = {};
+  const list = MYPOSTS.map(m => {
+    const k = m.text + '|' + m.no, arr = byKey[k] || [], n = used[k] || 0; used[k] = n + 1;
+    const hit = arr[n];
+    if (hit) return Object.assign({}, hit, { ts: m.ts });
+    const ms = D.master.find(x => x.no === String(m.no)) || {};
+    return { id: 'p' + m.ts, mine: Date.now() - m.ts < 3 * 3600e3, gone: Date.now() - m.ts >= 3 * 3600e3, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0 };
+  });
+  const total = list.reduce((a, i) => a + (i.mine || i.gone ? 0 : likeCount(i)), 0);
+  $('mineSub').innerHTML = list.length ? 'このスマホで奉納したXと、ついた♡の数です' + (total ? '<br>もらった♥の合計 <b>' + total + '</b>' : '') : '';
+  const box = $('mineList');
+  if (!list.length) { box.innerHTML = '<div class="empty">まだ奉納していません。<br>このスマホで奉納したXが、ここに並びます。</div>'; return; }
+  box.innerHTML = list.map(it => {
+    const sg = it.x === 'すごろく', pend = it.mine || it.gone;
+    return '<div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(it.x) + 'のX') + '</span>'
+      + (it.mine ? '<span class="mine">反映待ち</span>' : it.gone ? '<span class="mine">一覧には表示されていません</span>' : '')
+      + '<div class="q">' + esc(it.odai) + '</div></div>'
+      + '<div class="a' + lenCls(it.text) + '">' + esc(it.text) + '</div>'
+      + '<div class="ft"><span class="t">' + fmt(it.ts) + '</span>' + (pend ? '' : '<span class="lkv">♥ ' + likeCount(it) + '</span>') + '</div></div></div>';
+  }).join('');
+  fitEma(box);
+}
+function render() {
+  document.querySelector('.promoTop').innerHTML = PROMO;
+  document.querySelector('.promoBot').innerHTML = PROMO;
+  const all = allItems();
+  $('tabs').innerHTML = XS.map(x => '<button class="tab' + (x === cur ? ' on' : '') + '" data-x="' + x + '">' + (x === 'すごろく' ? 'すごろくのマス' : x) + '</button>').join('');
+  let list = cur === 'すべて' ? all : all.filter(i => i.x === cur);
+  if (sort === 'like') list = list.filter(i => !i.mine && likeCount(i) > 0).sort((a, b) => likeCount(b) - likeCount(a) || b.ts - a.ts);
+  else list = list.slice().sort((a, b) => (b.mine - a.mine) || (b.ts - a.ts));
+  const box = $('list');
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">' + (sort === 'like' ? 'まだ、いいねされたXはありません。<br>気になるXに♡を押してみてください。' : 'まだ奉納はありません。<br>最初のXを奉納しませんか？') + '</div>';
+    $('more').hidden = true; return;
+  }
+  const html = list.slice(0, shown).map(emaHTML);
+  box.innerHTML = html.join('');
+  fitEma(box);
+  $('more').hidden = list.length <= shown;
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { cur = b.dataset.x; shown = PAGE; render(); } });
+document.querySelectorAll('.view[data-v]').forEach(b => b.onclick = () => {
+  sort = b.dataset.v; shown = PAGE;
+  document.querySelectorAll('.view[data-v]').forEach(x => x.classList.toggle('on', x === b)); render();
+});
+$('more').onclick = () => { shown += PAGE; render(); };
+function onEmaClick(e) {
+  const h = e.target.closest('.hn'); if (h) { nav({ v: 'post', no: h.dataset.no, fl: true }, true); return; }
+  const b = e.target.closest('.lk'); if (!b || !D.conf) return;
+  const id = b.dataset.id;
+  if (toggleLike(id) === false) { toast('♡は1分間に5件までです。\n共感できるXを選んで押してください。'); return; }
+  // 押したボタンだけを書き換える（一覧を作り直さないので、連打しても表示がずれない）
+  const it = findItem(id), on = isLiked(id);
+  b.classList.toggle('on', on);
+  b.innerHTML = '<span class="h">' + (on ? '♥' : '♡') + '</span><span>' + likeCount(it) + '</span>';
+  if (on) { b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 250); }
+}
+$('list').addEventListener('click', onEmaClick);
+$('sList').addEventListener('click', onEmaClick);
+
+/* ---- さがす（表示中のすべての奉納から。検索用データは開いたときだけ読み込む） ---- */
+let ARCH = null, archAt = 0, sHits = [], sShown = PAGE, sLast = '';
+const CHIPS = ['決裁', '会議', 'ハンコ', '前例', '調整', '紙', '引き継ぎ', '手入力'];
+// 全角・半角、カタカナ・ひらがな、大文字・小文字の違いをそろえる
+const fold = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
+async function loadArch() {
+  if (ARCH && Date.now() - archAt < 60e3) return;
+  try {
+    const r = await fetch('all.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+    const d = await r.json();
+    const ms = {}; D.master.forEach(m => ms[m.no] = m);
+    ARCH = (d.items || []).map(a => { const m = ms[String(a[1])] || {}; return { id: a[0], no: String(a[1]), x: m.x || '', odai: m.odai || '', text: a[2], ts: a[3], likes: a[4] || 0, k: fold(a[2]) }; });
+    archAt = Date.now();
+  } catch (e) {
+    if (!ARCH) ARCH = D.items.map(i => Object.assign({ k: fold(i.text) }, i));   // 読めないときは一覧の分だけでさがす
+  }
+}
+async function openSearch() {
+  $('sChips').innerHTML = CHIPS.map(c => '<button type="button" class="chip" data-q="' + esc(c) + '">' + esc(c) + '</button>').join('');
+  if (!sLast) { $('sInfo').textContent = ''; $('sList').innerHTML = ''; $('sMore').hidden = true; }
+  await loadArch();
+  if (sLast) doSearch(sLast, true);
+}
+function doSearch(q, keep) {
+  q = String(q || '').trim().slice(0, 40); sLast = q; $('sQ').value = q;
+  const terms = q.normalize('NFKC').split(/\s+/).map(fold).filter(Boolean);
+  if (!terms.length) { $('sInfo').textContent = ''; $('sList').innerHTML = ''; $('sMore').hidden = true; return; }
+  sHits = (ARCH || []).filter(it => terms.every(t => it.k.indexOf(t) >= 0)).sort((a, b) => b.ts - a.ts);
+  if (!keep) sShown = PAGE;
+  $('sInfo').textContent = sHits.length ? '「' + q + '」を含むX：' + sHits.length + '件' : '「' + q + '」を含むXは、まだありません';
+  renderSearch();
+}
+function renderSearch() {
+  const box = $('sList');
+  box.innerHTML = sHits.length ? sHits.slice(0, sShown).map(it => emaHTML(it, 999)).join('') : '<div class="empty">ほかの言葉でもさがしてみてください。<br>見つからなければ、あなたが最初の奉納者に。</div>';
+  fitEma(box);
+  $('sMore').hidden = sHits.length <= sShown;
+}
+$('sForm').addEventListener('submit', async e => { e.preventDefault(); $('sQ').blur(); await loadArch(); doSearch($('sQ').value); });
+$('sChips').addEventListener('click', async e => { const c = e.target.closest('.chip'); if (!c) return; await loadArch(); doSearch(c.dataset.q); });
+$('sMore').onclick = () => { sShown += PAGE; renderSearch(); };
+
+/* ---- お題を選ぶ・投稿 ---- */
+function buildPick() {
+  $('pick').innerHTML = D.master.map(m => {
+    const sg = m.x === 'すごろく';
+    return '<button data-no="' + esc(m.no) + '"><small>' + (sg ? 'X探しすごろく　ゴール' : '第' + kan[Number(m.no)] + '番　' + esc(m.x) + 'のX') + '</small>' + esc(m.odai) + '</button>';
+  }).join('') || '<div class="empty">読み込み中…</div>';
+}
+$('pick').addEventListener('click', e => { const b = e.target.closest('button[data-no]'); if (b) nav({ v: 'post', no: b.dataset.no, fl: true }, true); });
+
+function openPost(no, fromList) {
+  const m = D.master.find(x => x.no === String(Number(no)));
+  if (!m) { nav({ v: 'list' }, false); return; }
+  postNo = m.no; postFromList = !!fromList;
+  $('backList').hidden = !fromList;   // QRから来た人は、ほかのお題・一覧へは移動できない
+  const sg = m.x === 'すごろく';
+  $('kuji').innerHTML = '<div class="no">' + (sg ? 'X探しすごろく　ゴール' : '第' + kan[Number(m.no)] + '番　Xみくじ') + '</div>'
+    + '<div class="x' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x) + 'のX') + '</div>'
+    + (m.main && !sg ? '<div class="main">' + esc(m.main) + '</div>' : '')
+    + '<div class="odai">' + esc(m.odai) + '</div>';
+  $('txt').placeholder = sg ? '例：決裁のハンコが7個必要。1回休み／会議が一つ減った。2マス進む' : 'あなたの探したXを、ひとことで';
+  if ($('txt').dataset.no !== m.no) { $('txt').value = ''; $('txt').dataset.no = m.no; }
+  count(); $('err').textContent = '';
+  show('vPost');
+}
+function count() { const n = $('txt').value.trim().length; $('cnt').textContent = n + ' / ' + MAX; $('cnt').classList.toggle('over', n > MAX); $('send').disabled = !n || n > MAX || !D.conf; }
+$('txt').addEventListener('input', count);
+let sending = false;
+/* ---- 連投対策（ページ側）。内容のチェックは受け取り側（社内のApps Script）だけで行います ----
+   ・NGワードや判定ルールを公開ページに置かないため（ルールを見て、すり抜け方を考えられないように）
+   ・内容に問題がある投稿も受け付けたうえで、社内で「非表示」として記録します */
+function checkText(t) {
+  if (MYPOSTS.some(m => m.text === t)) return '同じXはすでに奉納しています。';
+  const now = Date.now(), last = MYPOSTS[0];
+  if (last && now - last.ts < 30e3) return '続けて奉納するときは、30秒ほど時間をおいてください。';
+  if (MYPOSTS.filter(m => now - m.ts < 3600e3).length >= 10) return '1時間に奉納できるのは10件までです。また後でお願いします。';
+  return '';
+}
+$('send').onclick = async () => {
+  const text = $('txt').value.replace(/\s+/g, ' ').trim();
+  if (sending || !text || text.length > MAX || !D.conf) return;
+  if (D.closed) { $('err').textContent = 'ただいま受付を停止しています。'; return; }
+  const ng = checkText(text);
+  if (ng) { $('err').textContent = ng; return; }
+  $('err').textContent = '';
+  sending = true; $('send').disabled = true; $('send').textContent = '奉納しています…';
+  try {
+    const c = D.conf.post;
+    await sendForm(c.url, { [c.no]: postNo, [c.text]: text });
+    MYPOSTS.unshift({ no: postNo, text: text, ts: Date.now() }); MYPOSTS = MYPOSTS.slice(0, 100); store.set('xj3_myposts', MYPOSTS);
+    const m = D.master.find(x => x.no === postNo) || {}, sg = m.x === 'すごろく';
+    $('mineCard').innerHTML = '<div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x) + 'のX') + '</span><div class="q">' + esc(m.odai || '') + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div>';
+    $('txt').value = '';
+    nav({ v: 'done' }, false);   // 投稿画面を完了画面に置き換える（戻るで二重投稿しないように）
+  } catch (err) {
+    $('err').textContent = '送信できませんでした。通信状態を確認して、もう一度お試しください。';
+  } finally { sending = false; $('send').textContent = '奉納する'; count(); }
+};
+$('share').href = 'https://x.com/intent/post?text=' + encodeURIComponent('デッカイギ2027のRKKCSブース「RKKCS X神社」で、落としたXを探しました！') + '&url=' + encodeURIComponent(SITE) + '&hashtags=' + encodeURIComponent('デッカイギ,RKKCSでXを拾った');
+
+/* ---- データ読み込み ---- */
+async function load(first) {
+  try {
+    const r = await fetch(DATA_URL + '?t=' + Math.floor(Date.now() / 20000), { cache: 'no-store' });   // 20秒ごとに同じURLにして、GitHub側のキャッシュを効かせる（アクセス集中対策）
+    const d = await r.json();
+    D = { conf: d.conf || null, closed: !!d.closed, master: d.master || [], items: (d.items || []) };
+    syncLiked();
+  } catch (e) {
+    if (first) $('list').innerHTML = '<div class="empty">読み込めませんでした。<br>しばらくしてから、もう一度開いてください。</div>';
+  }
+  if (first) {
+    const st = stateFromUrl();
+    history.replaceState(st, '', location.href);
+    render_(st, 0);
+  } else if (!$('vMine').hidden) { renderMine();
+  } else if (!$('vList').hidden && !Object.keys(likeTimers).length) {
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  }
+  if (!$('vPost').hidden) count();
+}
+load(true);
+setInterval(() => { if (document.visibilityState === 'visible') load(false); }, 60000);   // 画面を見ているときだけ、1分ごとに更新
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(false); });
+
+/* 光るXを静かに降らせる（数は控えめ・タップの邪魔をしない） */
+(function () {
+  const box = document.getElementById('snow'); if (!box) return;
+  const N = window.innerWidth < 560 ? 12 : 18;
+  for (let k = 0; k < N; k++) {
+    const s = document.createElement('span'); s.className = 'fx';
+    const size = 10 + Math.random() * 14, dur = 14 + Math.random() * 14;
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.fontSize = size + 'px';
+    s.style.setProperty('--o', (0.25 + Math.random() * 0.35).toFixed(2));
+    s.style.animationDuration = dur + 's';
+    s.style.animationDelay = (-Math.random() * dur) + 's';
+    const i = document.createElement('i'); i.textContent = 'X';
+    i.style.animationDuration = (3 + Math.random() * 3) + 's';
+    s.appendChild(i); box.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
