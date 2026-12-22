@@ -8,7 +8,7 @@
 <title>RKKCS X神社 〜落としたX、ここで探そう。〜</title>
 <meta name="description" content="デッカイギ2027 RKKCSブース「RKKCS X神社」。Xみくじのお題に答えて、あなたのXを奉納しよう。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#C8372D;--wine-d:#8E1E12;--shu:#D9452B;--washi:#FBF6EE;--gold:#E7C77A;--wood:#E9D3A8;--ink:#2A1A12;
   --brush:'Yuji Syuku','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif}
@@ -211,6 +211,114 @@ h1{margin-top:4px}
   .lk.pop .h::after,.done.play .stamp::after,.ld-ema::after{display:none}
   .ld-t i{animation:none;opacity:.7}
 }
+
+/* =========================================================
+   2026.12 リニューアル：ブースのポスター（森の参道・狛犬）とおみくじに合わせた配色と動き
+   ・配色：森の緑 × おみくじのマゼンタ × 金
+   ・すりガラス（Liquid Glass風）のボタン、ばね（スプリング）の動き、押した手ごたえ
+   ========================================================= */
+:root{--mag:#A8157F;--mag-d:#6F0C53;--gold:#E7C77A;
+  --mincho:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --spring2:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}
+/* 背景は従来の正月（紅・金の雲・青海波）のまま */
+body.compact .hero{height:132px}
+.hero{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+#hono .hhero{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+.shime{margin-top:-34px;position:relative;z-index:2}
+/* 見出し：和紙の帯 → すりガラスの帯 */
+h1{font-family:var(--mincho);font-weight:800;color:#fff;letter-spacing:.14em;font-size:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border:0;border-top:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(231,199,122,.7);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 8px 24px rgba(0,0,0,.25);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.sub{color:#fdeedf}
+.sub b{color:var(--gold)}
+/* すりガラスのボタン・タブ */
+.view,.tab,.sbtn,.more,.btn.g,.chip{background:rgba(255,255,255,.1)!important;color:#F3F7F2!important;border:1px solid rgba(255,255,255,.28)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.18)}
+.view.on,.tab.on{background:var(--gold)!important;color:var(--wine-d)!important;border-color:var(--gold)!important;border-color:#fff!important;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sbtn{color:#fdeedf!important}
+.btn.p,.fab{background:linear-gradient(180deg,#F6E2A4,var(--gold) 55%,#C9A24E)!important;color:var(--wine-d)!important;border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(80,10,0,.4)}
+.btn.p:disabled{opacity:.45;filter:saturate(.5)}
+.promo{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.promo .p2{font-family:var(--mincho);font-weight:800;color:var(--wine)}
+#toast{background:rgba(60,10,10,.72);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.2)}
+.lk .h{color:inherit}
+textarea{border:1px solid rgba(255,255,255,.4);border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.2);transition:box-shadow .25s,border-color .25s}
+textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(231,199,122,.4),0 8px 22px rgba(0,0,0,.2)}
+.sform .sin{border:1px solid rgba(255,255,255,.5);border-radius:14px}
+
+
+/* 押した手ごたえ：少し沈んで、ばねのように戻る */
+button,.btn,.promo,.view,.tab{transition:transform .45s var(--spring),background-color .25s,color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+@supports (transition-timing-function:linear(0,1)){button,.btn,.promo,.view,.tab{transition-timing-function:var(--spring2)}}
+button:active,.btn:active,.promo:active{transform:scale(.96);transition-duration:.08s}
+
+/* 一覧の絵馬：下から順にふわっと（スクロールで見えたとき） */
+.ema{animation:none}
+.ema.rv{opacity:0;transform:translateY(18px) scale(.98)}
+.ema.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .7s var(--spring)}
+
+/* ===== おみくじ（実物の紙に合わせたデザイン） ===== */
+.kuji{position:relative;background:#fff;color:var(--mag);border:0;border-radius:4px;padding:22px 20px 20px;margin-top:10px;text-align:left;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);font-family:var(--mincho);transform-origin:50% 0}
+.kuji:before{content:"";position:absolute;inset:7px;border:2px solid var(--mag);pointer-events:none}
+.kuji:after{content:"";position:absolute;inset:11px;border:1px solid var(--mag);pointer-events:none}
+.kuji .xc{position:absolute;width:15px;height:15px;font:800 10px/15px var(--sans);color:#fff;background:var(--mag);text-align:center;z-index:1}
+.kuji .xc.a{left:0;top:0}.kuji .xc.b{right:0;top:0}.kuji .xc.c{left:0;bottom:0}.kuji .xc.d{right:0;bottom:0}
+.kuji .kh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 6px 12px;border-bottom:1px solid rgba(168,21,127,.35)}
+.kuji .kh .sha{font:900 11px/1.15 var(--sans);letter-spacing:.02em}
+.kuji .kh .ban{font-weight:800;font-size:22px;letter-spacing:.2em}
+.kuji .kh .kx{font-size:13px;font-weight:600;letter-spacing:.4em;border:1px solid var(--mag);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--mag);padding:3px 4px 3px 10px}
+.kuji .no,.kuji .x{display:none}
+.kuji .main{margin:16px 6px 0;font-family:var(--mincho);font-weight:800;font-size:22px;line-height:1.6;color:var(--mag);word-break:auto-phrase}
+.kuji .bot{display:flex;align-items:flex-end;gap:12px;margin:14px 6px 2px}
+.kuji .odai{flex:1;margin:0;border:0;padding:0;font-family:var(--mincho);font-weight:600;font-size:14.5px;line-height:1.75;color:var(--mag);word-break:auto-phrase}
+.kuji .luck{flex:none;font-family:var(--mincho);font-weight:800;font-size:44px;line-height:1;color:var(--mag);writing-mode:vertical-rl;letter-spacing:.02em;
+  text-shadow:0 0 0 rgba(168,21,127,0)}
+.kuji .cat{display:inline-block;margin:12px 6px 0;font:900 11px var(--sans);color:#fff;background:var(--mag);padding:2px 9px;border-radius:999px;letter-spacing:.08em}
+/* 開いたときの動き：紙がひらき、最後に運勢がポンと出る */
+.kuji.open{animation:kOpen .8s var(--spring) both}
+.kuji.open .main{animation:kFade .5s .25s both}
+.kuji.open .odai{animation:kFade .5s .4s both}
+.kuji.open .luck{animation:kLuck .7s .62s var(--spring) both}
+@supports (animation-timing-function:linear(0,1)){.kuji.open,.kuji.open .luck{animation-timing-function:var(--spring2)}}
+@keyframes kOpen{0%{opacity:0;transform:perspective(900px) rotateX(-38deg) translateY(-10px) scaleY(.7)}100%{opacity:1;transform:none}}
+@keyframes kFade{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes kLuck{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}100%{opacity:1;transform:none}}
+
+/* お題を選ぶ：おみくじの帯のようなカード */
+.pick{gap:12px}
+.pick button{position:relative;background:#fff;color:var(--mag);border:0;border-radius:4px;border-left:0;padding:14px 70px 14px 16px;font:600 14.5px/1.65 var(--mincho);
+  box-shadow:inset 0 0 0 1.5px var(--mag),inset 0 0 0 4px #fff,inset 0 0 0 5px var(--mag),0 8px 20px rgba(0,0,0,.25)}
+.pick button small{color:var(--mag-d);font:900 11px var(--sans);letter-spacing:.1em;margin-bottom:4px}
+.pick button .pl{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:800 21px/1 var(--mincho);writing-mode:vertical-rl;white-space:nowrap;color:var(--mag)}
+
+/* 奉納完了：運勢の表示 */
+#luck{margin:6px auto 10px;text-align:center;color:#fff}
+#luck .l1{font-size:13px;letter-spacing:.12em;color:#fdeedf}
+#luck .l2{display:inline-block;margin-top:6px;font:800 46px/1.1 var(--mincho);letter-spacing:.12em;color:#fff;
+  background:linear-gradient(180deg,#FFF6D8,#E9CB7B 50%,#C99A3E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(233,203,123,.45))}
+.done.play #luck{animation:kLuck .8s .75s var(--spring) both}
+@supports (animation-timing-function:linear(0,1)){.done.play #luck{animation-timing-function:var(--spring2)}}
+
+/* 画面の切り替え（対応ブラウザのみ）：ふわっと入れ替わる */
+::view-transition-old(root){animation:vtOut .18s ease both}
+::view-transition-new(root){animation:vtIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtOut{to{opacity:0;transform:scale(.985)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+
+/* Androidで画面が右にずれる対策：画面からはみ出す要素（ヘッダーの雲・検索欄）をなくし、横にはスクロールしないようにする */
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+header{overflow:hidden}
+.sform .sin{min-width:0}
+.sform input{width:100%}
+#toast{max-width:calc(100vw - 32px)}
+@media (prefers-reduced-motion:reduce){
+  .kuji.open,.kuji.open *,.done.play #luck,.ema.rv{animation:none!important;opacity:1!important;transform:none!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
 </style>
 </head>
 <body>
@@ -218,7 +326,7 @@ h1{margin-top:4px}
 <div id="clouds" aria-hidden="true"><img class="c1" src="cloud2.webp" alt=""><img class="c2" src="cloud1.webp" alt=""><img class="c3" src="cloud3.webp" alt=""><img class="c4" src="cloud2.webp" alt=""></div>
 <div id="snow" aria-hidden="true"></div>
 <div class="wrap">
-  <header id="home"><img class="hero" src="hero.jpg" width="900" height="1004" alt="RKKCS X神社　落としたX、ここで探そう。"><img class="hc l" src="cloud1.webp" alt=""><img class="hc r" src="cloud3.webp" alt=""></header>
+  <header id="home"><img class="hero" src="hero.jpg" width="900" height="1008" alt="RKKCS X神社　あの日落としたXを、もう一度、この手に。"><img class="hc l" src="cloud1.webp" alt=""><img class="hc r" src="cloud3.webp" alt=""></header>
 
   <!-- 一覧 -->
   <section id="vList">
@@ -283,6 +391,7 @@ h1{margin-top:4px}
   <section id="vDone" hidden>
     <div class="done">
       <div class="stamp">奉納</div>
+      <div id="luck" hidden></div>
       <p>奉納ありがとうございました。<br>あなたのXは、まもなくRKKCSブースのモニターに<br>絵馬として並びます。</p>
       <div class="list" id="mineCard" style="margin-top:16px;text-align:left"></div>
       <a class="btn p" id="toList" href="#">みんなの探したXを見る</a>
@@ -336,6 +445,13 @@ function toast(msg) {
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = ts => { const d = new Date(Number(ts) || ts); return isNaN(d) ? '' : (d.getMonth()+1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + ('0'+d.getMinutes()).slice(-2); };
+// おみくじの運勢（お題の末尾「…を投稿すると…大大吉」から取り出す）
+const LUCK_RE = /(大大吉|特大吉|大吉|中吉|小吉|末吉|吉)\s*$/;
+function luckOf(o) { const m = String(o || '').match(LUCK_RE); return m ? m[1] : ''; }
+function subOf(o) { return String(o || '').replace(LUCK_RE, '').trim(); }
+// 絵馬に載せる短いお題（「〇〇」を投稿すると…大吉 → 「〇〇」）。お題マスタの最新の文言を優先
+function qOf(it) { const ms = (D && D.master || []).find(x => x.no === String(it.no)); const o = (ms && ms.odai) || it.odai || '';
+  const t = subOf(o).replace(/を投稿すると[…\.]*$/, ''); const k = t.split('。').filter(Boolean); return k.length ? k[k.length - 1] : t; }
 const kan = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
 
 /* ---- Googleフォームへ裏で送信（結果は返ってこないので、送れた前提で進める） ---- */
@@ -345,10 +461,17 @@ function sendForm(url, fields) {
 }
 
 /* ---- 画面切り替え（ブラウザの「戻る」に対応） ---- */
+let SHOWN = '';
 function show(v) {
+  const go = () => show0(v);
+  if (SHOWN && SHOWN !== v && document.startViewTransition && !REDUCE && !document.getElementById('hono')) { try { document.startViewTransition(go); } catch (e) { go(); } }
+  else go();
+  SHOWN = v;
+}
+function show0(v) {
   ['vList', 'vPick', 'vPost', 'vDone', 'vMine', 'vSearch'].forEach(id => $(id).hidden = (id !== v));
   document.body.classList.toggle('compact', v !== 'vList');
-  requestAnimationFrame(() => fitEma());
+  requestAnimationFrame(() => { fitEma(); reveal(); });
 }
 // 画面の状態を URL と履歴に記録する。push=true なら「戻る」で前の画面に戻れる
 function nav(state, push) {
@@ -462,6 +585,13 @@ function fitEma(root) {
   });
 }
 window.addEventListener('resize', () => fitEma());
+// 絵馬がスクロールで画面に入ったら、ふわっと出す（1度だけ）
+const RV = ('IntersectionObserver' in window && !REDUCE) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); RV.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;
+function reveal() {
+  if (!RV) return;
+  document.querySelectorAll('.list .ema:not(.rv)').forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = Math.min(i % 6, 5) * 40 + 'ms'; RV.observe(el); });
+}
+new MutationObserver(() => reveal()).observe(document.body, { childList: true, subtree: true });
 function lenCls(t) { const n = String(t || '').length; return n > 36 ? ' l2' : n > 20 ? ' l1' : ''; }
 const PROMO = '<button class="promo" data-go="pick"><span class="p2">ほかのお題でもXを奉納</span><span class="p3">お題を選ぶ ›</span></button>';
 function emaHTML(it, i) {
@@ -470,7 +600,7 @@ function emaHTML(it, i) {
   return '<div class="ema' + (rk ? ' ranked' : '') + '">' + rk + '<div class="bd"><div class="hd">'
     + '<span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(it.x) + 'のX') + '</span>'
     + (it.mine ? '<span class="mine">反映待ち</span>' : '')
-    + '<div class="q">' + esc(it.odai) + '</div></div>'
+    + '<div class="q">' + esc(qOf(it)) + '</div></div>'
     + '<div class="a' + lenCls(it.text) + '">' + esc(it.text) + '</div>'
     + '<div class="ft">' + (it.mine ? '<span class="t">' + fmt(it.ts) + '</span>' : '<button class="hn" data-no="' + esc(it.no) + '">このお題で奉納</button>')
     + (it.mine ? '' : '<button class="lk' + (on ? ' on' : '') + '" data-id="' + esc(it.id) + '"><span class="h">' + (on ? '♥' : '♡') + '</span><span>' + lk + '</span></button>')
@@ -495,7 +625,7 @@ function renderMine() {
     const sg = it.x === 'すごろく', pend = it.mine || it.gone;
     return '<div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(it.x) + 'のX') + '</span>'
       + (it.mine ? '<span class="mine">反映待ち</span>' : it.gone ? '<span class="mine">一覧には表示されていません</span>' : '')
-      + '<div class="q">' + esc(it.odai) + '</div></div>'
+      + '<div class="q">' + esc(qOf(it)) + '</div></div>'
       + '<div class="a' + lenCls(it.text) + '">' + esc(it.text) + '</div>'
       + '<div class="ft"><span class="t">' + fmt(it.ts) + '</span>' + (pend ? '' : '<span class="lkv">♥ ' + likeCount(it) + '</span>') + '</div></div></div>';
   }).join('');
@@ -591,7 +721,7 @@ $('sMore').onclick = () => { sShown += PAGE; renderSearch(); };
 function buildPick() {
   $('pick').innerHTML = D.master.map(m => {
     const sg = m.x === 'すごろく';
-    return '<button data-no="' + esc(m.no) + '"><small>' + (sg ? 'X探しすごろく　ゴール' : '第' + kan[Number(m.no)] + '番　' + esc(m.x) + 'のX') + '</small>' + esc(m.odai) + '</button>';
+    return '<button data-no="' + esc(m.no) + '"><small>' + (sg ? 'X探しすごろく　ゴール' : '第' + kan[Number(m.no)] + '番　' + esc(m.x) + 'のX') + '</small>' + esc(subOf(m.odai)) + (luckOf(m.odai) ? '<span class="pl">' + luckOf(m.odai) + '</span>' : '') + '</button>';
   }).join('') || loadingHTML('お題を用意しています');
 }
 $('pick').addEventListener('click', e => { const b = e.target.closest('button[data-no]'); if (b) nav({ v: 'post', no: b.dataset.no, fl: true }, true); });
@@ -602,10 +732,15 @@ function openPost(no, fromList) {
   postNo = m.no; postFromList = !!fromList;
   $('backList').hidden = !fromList;   // QRから来た人は、ほかのお題・一覧へは移動できない
   const sg = m.x === 'すごろく';
-  $('kuji').innerHTML = '<div class="no">' + (sg ? 'X探しすごろく　ゴール' : '第' + kan[Number(m.no)] + '番　Xみくじ') + '</div>'
-    + '<div class="x' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x) + 'のX') + '</div>'
-    + (m.main && !sg ? '<div class="main">' + esc(m.main) + '</div>' : '')
-    + '<div class="odai">' + esc(m.odai) + '</div>';
+  const lk = luckOf(m.odai);
+  $('kuji').innerHTML = sg ? '<div class="kh"><span class="ban">X探しすごろく</span></div><div class="odai" style="margin:14px 6px 0">' + esc(m.odai) + '</div>'
+    : '<i class="xc a">X</i><i class="xc b">X</i><i class="xc c">X</i><i class="xc d">X</i>'
+    + '<div class="kh"><span class="sha">RKKCS<br>X神社</span><span class="ban">第' + kan[Number(m.no)] + '番</span><span class="kx">Xみくじ</span></div>'
+    + (m.main ? '<div class="main">' + esc(m.main) + '</div>' : '')
+    + '<div class="bot"><div class="odai">' + esc(subOf(m.odai)) + '</div>' + (lk ? '<div class="luck">' + lk + '</div>' : '') + '</div>'
+    + '<span class="cat">' + esc(m.x) + 'のX</span>';
+  const kj = $('kuji'); kj.classList.remove('open'); void kj.offsetWidth; kj.classList.add('open');
+  if (lk && !REDUCE && navigator.vibrate) setTimeout(() => { try { navigator.vibrate(10); } catch (e) {} }, 700);
   $('txt').placeholder = sg ? '例：決裁のハンコが7個必要。1回休み／会議が一つ減った。2マス進む' : 'あなたの探したXを、ひとことで';
   if ($('txt').dataset.no !== m.no) { $('txt').value = ''; $('txt').dataset.no = m.no; }
   count(); $('err').textContent = '';
@@ -641,7 +776,10 @@ $('send').onclick = async () => {
     await anim.done;
     MYPOSTS.unshift({ no: postNo, text: text, ts: Date.now() }); MYPOSTS = MYPOSTS.slice(0, 100); store.set('xj3_myposts', MYPOSTS);
     const m = D.master.find(x => x.no === postNo) || {}, sg = m.x === 'すごろく';
-    $('mineCard').innerHTML = '<div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x) + 'のX') + '</span><div class="q">' + esc(m.odai || '') + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div>';
+    $('mineCard').innerHTML = '<div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x) + 'のX') + '</span><div class="q">' + esc(qOf(m)) + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div>';
+    const lk2 = luckOf(m.odai);
+    $('luck').hidden = !lk2 || sg;
+    $('luck').innerHTML = lk2 ? '<div class="l1">第' + kan[Number(m.no)] + '番の運勢は</div><div class="l2">' + lk2 + '</div>' : '';
     $('txt').value = '';
     nav({ v: 'done' }, false);   // 投稿画面を完了画面に置き換える（戻るで二重投稿しないように）
     anim.close();
@@ -652,7 +790,7 @@ $('send').onclick = async () => {
 $('share').href = 'https://x.com/intent/post?text=' + encodeURIComponent('デッカイギ2027のRKKCSブース「RKKCS X神社」で、落としたXを探しました！') + '&url=' + encodeURIComponent(SITE) + '&hashtags=' + encodeURIComponent('デッカイギ,RKKCSでXを拾った');
 
 /* ---- 奉納の演出：絵馬が鳥居の奥（社殿）へ吸い込まれる ---- */
-const HERO_W = 900, HERO_H = 1004, SHRINE = { x: 0.5, y: 0.675 };   // 鳥居の絵（hero.jpg）の中の、社殿の扉の位置
+const HERO_W = 900, HERO_H = 1008, SHRINE = { x: 0.5, y: 0.665 };   // 鳥居の絵（hero.jpg）の中の、社殿の扉の位置
 function honoAnim(m, text) {
   const wait = new Promise(r => setTimeout(r, 0));
   if (REDUCE || !document.body.animate) return { done: wait, cancel() {}, close() {} };
@@ -661,7 +799,7 @@ function honoAnim(m, text) {
   const ov = document.createElement('div'); ov.id = 'hono';
   ov.innerHTML = '<div class="hw"><div class="hh"><img class="hhero" src="hero.jpg" alt=""></div>'
     + '<div class="shime"><img src="shime_phone.webp" alt=""></div><h1>奉納しています</h1></div><div class="glow"></div>'
-    + '<div class="fly"><div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x || '') + 'のX') + '</span><div class="q">' + esc(m.odai || '') + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div></div>';
+    + '<div class="fly"><div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x || '') + 'のX') + '</span><div class="q">' + esc(qOf(m)) + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div></div>';
   document.body.appendChild(ov); fitEma(ov);
   const hero = ov.querySelector('.hhero'), fly = ov.querySelector('.fly'), glow = ov.querySelector('.glow'), head = ov.querySelector('.hw');
   const anims = [];
