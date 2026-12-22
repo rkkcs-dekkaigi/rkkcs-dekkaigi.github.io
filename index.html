@@ -147,7 +147,7 @@ h1{color:var(--wine);background:linear-gradient(180deg,#FFFCF5,#F3EADB);border-t
 @keyframes fxsway{from{transform:translateX(-14px) rotate(-18deg)}to{transform:translateX(14px) rotate(18deg)}}
 @media (prefers-reduced-motion:reduce){#snow{display:none}}
 
-#bgl{position:fixed;inset:0;z-index:-1;background:#a52a18 url(bg.jpg) center/cover no-repeat}
+#bgl{position:fixed;inset:0;z-index:-1;background:#a52a18 url(bg.jpg?v=1222) center/cover no-repeat}
 #bgl:before{content:"";position:absolute;inset:0;z-index:1;background:url(seigaiha.png) 0 0/80px 40px repeat;opacity:.07}
 #bgl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(222,74,42,.52) 0%,rgba(200,52,30,.78) 45%,rgba(150,30,16,.9) 100%)}
 header{padding:16px 0 0;margin:0 -22px;text-align:center;cursor:pointer;position:relative}
@@ -259,32 +259,33 @@ button:active,.btn:active,.promo:active{transform:scale(.96);transition-duration
 .ema.rv{opacity:0;transform:translateY(18px) scale(.98)}
 .ema.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .7s var(--spring)}
 
-/* ===== おみくじ（実物の紙に合わせたデザイン） ===== */
-.kuji{position:relative;background:#fff;color:var(--mag);border:0;border-radius:4px;padding:22px 20px 20px;margin-top:10px;text-align:left;
-  box-shadow:0 18px 40px rgba(0,0,0,.35);font-family:var(--mincho);transform-origin:50% 0}
-.kuji:before{content:"";position:absolute;inset:7px;border:2px solid var(--mag);pointer-events:none}
-.kuji:after{content:"";position:absolute;inset:11px;border:1px solid var(--mag);pointer-events:none}
-.kuji .xc{position:absolute;width:15px;height:15px;font:800 10px/15px var(--sans);color:#fff;background:var(--mag);text-align:center;z-index:1}
+/* ===== おみくじ（実物と同じ縦長・縦書きの紙） ===== */
+.kuji{position:relative;width:min(64vw,240px);margin:12px auto 0;background:#fff;color:var(--mag);border-radius:3px;padding:16px 16px 18px;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);font-family:var(--mincho);transform-origin:50% 0;text-align:left}
+.kuji:before{content:"";position:absolute;inset:6px;border:2px solid var(--mag);pointer-events:none}
+.kuji:after{content:"";position:absolute;inset:10px;border:1px solid var(--mag);pointer-events:none}
+.kuji .xc{position:absolute;width:14px;height:14px;font:800 9px/14px var(--sans);color:#fff;background:var(--mag);text-align:center;z-index:1;font-style:normal}
 .kuji .xc.a{left:0;top:0}.kuji .xc.b{right:0;top:0}.kuji .xc.c{left:0;bottom:0}.kuji .xc.d{right:0;bottom:0}
-.kuji .kh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 6px 12px;border-bottom:1px solid rgba(168,21,127,.35)}
-.kuji .kh .sha{font:900 11px/1.15 var(--sans);letter-spacing:.02em}
-.kuji .kh .ban{font-weight:800;font-size:22px;letter-spacing:.2em}
-.kuji .kh .kx{font-size:13px;font-weight:600;letter-spacing:.4em;border:1px solid var(--mag);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--mag);padding:3px 4px 3px 10px}
 .kuji .no,.kuji .x{display:none}
-.kuji .main{margin:16px 6px 0;font-family:var(--mincho);font-weight:800;font-size:22px;line-height:1.6;color:var(--mag);word-break:auto-phrase}
-.kuji .bot{display:flex;align-items:flex-end;gap:12px;margin:14px 6px 2px}
-.kuji .odai{flex:1;margin:0;border:0;padding:0;font-family:var(--mincho);font-weight:600;font-size:14.5px;line-height:1.75;color:var(--mag);word-break:auto-phrase}
-.kuji .luck{flex:none;font-family:var(--mincho);font-weight:800;font-size:44px;line-height:1;color:var(--mag);writing-mode:vertical-rl;letter-spacing:.02em;
-  text-shadow:0 0 0 rgba(168,21,127,0)}
-.kuji .cat{display:inline-block;margin:12px 6px 0;font:900 11px var(--sans);color:#fff;background:var(--mag);padding:2px 9px;border-radius:999px;letter-spacing:.08em}
-/* 開いたときの動き：紙がひらき、最後に運勢がポンと出る */
+.kuji .kh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin:4px 4px 0;padding:0 2px 8px;border-bottom:1px solid rgba(168,21,127,.35)}
+.kuji .kh .sha{font:900 10px/1.15 var(--sans)}
+.kuji .kh .ban{order:3;flex-basis:100%;text-align:center;font-weight:800;font-size:21px;letter-spacing:.24em}
+.kuji .kh .cat{font:900 10.5px var(--sans);color:#fff;background:var(--mag);padding:2px 8px;border-radius:999px;letter-spacing:.06em;white-space:nowrap}
+/* 本文は縦書き（右から左へ）。運勢は左下に大きく */
+.kuji .kb{position:relative;width:calc(100% - 8px);box-sizing:border-box;height:clamp(210px,calc(100vh - 345px),320px);height:clamp(210px,calc(100svh - 345px),320px);margin:12px 4px 0;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:mixed}
+.kuji .main{margin:0 0 0 6px;font-weight:800;font-size:calc(19px * var(--ks,1));line-height:1.68;letter-spacing:.06em;color:var(--mag)}
+.kuji .odai{margin:0;border:0;padding:18px 0 0;inline-size:calc(100% - 124px);font-weight:600;font-size:calc(12.5px * var(--ks,1));line-height:1.75;letter-spacing:.04em;color:var(--mag)}
+.kuji .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+.kuji .luck{position:absolute;left:2px;bottom:0;font-weight:800;font-size:38px;line-height:1;letter-spacing:.02em;color:var(--mag);white-space:nowrap}
+.kuji .sg{writing-mode:horizontal-tb;font-size:15px;line-height:1.7}
+/* 開いたときの動き：紙がひらき、文字が順に出て、最後に運勢がポンと出る */
 .kuji.open{animation:kOpen .8s var(--spring) both}
 .kuji.open .main{animation:kFade .5s .25s both}
 .kuji.open .odai{animation:kFade .5s .4s both}
 .kuji.open .luck{animation:kLuck .7s .62s var(--spring) both}
 @supports (animation-timing-function:linear(0,1)){.kuji.open,.kuji.open .luck{animation-timing-function:var(--spring2)}}
 @keyframes kOpen{0%{opacity:0;transform:perspective(900px) rotateX(-38deg) translateY(-10px) scaleY(.7)}100%{opacity:1;transform:none}}
-@keyframes kFade{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes kFade{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:none}}
 @keyframes kLuck{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}100%{opacity:1;transform:none}}
 
 /* お題を選ぶ：おみくじの帯のようなカード */
@@ -326,7 +327,7 @@ header{overflow:hidden}
 <div id="clouds" aria-hidden="true"><img class="c1" src="cloud2.webp" alt=""><img class="c2" src="cloud1.webp" alt=""><img class="c3" src="cloud3.webp" alt=""><img class="c4" src="cloud2.webp" alt=""></div>
 <div id="snow" aria-hidden="true"></div>
 <div class="wrap">
-  <header id="home"><img class="hero" src="hero.jpg" width="900" height="1008" alt="RKKCS X神社　あの日落としたXを、もう一度、この手に。"><img class="hc l" src="cloud1.webp" alt=""><img class="hc r" src="cloud3.webp" alt=""></header>
+  <header id="home"><img class="hero" src="hero.jpg?v=1222" width="900" height="1008" alt="RKKCS X神社　あの日落としたXを、もう一度、この手に。"><img class="hc l" src="cloud1.webp" alt=""><img class="hc r" src="cloud3.webp" alt=""></header>
 
   <!-- 一覧 -->
   <section id="vList">
@@ -733,12 +734,13 @@ function openPost(no, fromList) {
   $('backList').hidden = !fromList;   // QRから来た人は、ほかのお題・一覧へは移動できない
   const sg = m.x === 'すごろく';
   const lk = luckOf(m.odai);
-  $('kuji').innerHTML = sg ? '<div class="kh"><span class="ban">X探しすごろく</span></div><div class="odai" style="margin:14px 6px 0">' + esc(m.odai) + '</div>'
+  const tate = t => esc(t).replace(/[0-9０-９]{1,2}/g, d => '<span class="tcy">' + d + '</span>');   // 縦書きで数字を縦向きに
+  $('kuji').innerHTML = sg ? '<div class="kh"><span class="ban">X探しすごろく</span></div><div class="sg">' + esc(m.odai) + '</div>'
     : '<i class="xc a">X</i><i class="xc b">X</i><i class="xc c">X</i><i class="xc d">X</i>'
-    + '<div class="kh"><span class="sha">RKKCS<br>X神社</span><span class="ban">第' + kan[Number(m.no)] + '番</span><span class="kx">Xみくじ</span></div>'
-    + (m.main ? '<div class="main">' + esc(m.main) + '</div>' : '')
-    + '<div class="bot"><div class="odai">' + esc(subOf(m.odai)) + '</div>' + (lk ? '<div class="luck">' + lk + '</div>' : '') + '</div>'
-    + '<span class="cat">' + esc(m.x) + 'のX</span>';
+    + '<div class="kh"><span class="sha">RKKCS<br>X神社</span><span class="ban">第' + kan[Number(m.no)] + '番</span><span class="cat">' + esc(m.x) + 'のX</span></div>'
+    + '<div class="kb">' + (m.main ? '<div class="main">' + tate(m.main) + '</div>' : '')
+    + '<div class="odai">' + tate(subOf(m.odai)) + '</div>' + (lk ? '<div class="luck">' + lk + '</div>' : '') + '</div>';
+  requestAnimationFrame(() => fitKuji());   // 画面を表示してから大きさを測る
   const kj = $('kuji'); kj.classList.remove('open'); void kj.offsetWidth; kj.classList.add('open');
   if (lk && !REDUCE && navigator.vibrate) setTimeout(() => { try { navigator.vibrate(10); } catch (e) {} }, 700);
   $('txt').placeholder = sg ? '例：決裁のハンコが7個必要。1回休み／会議が一つ減った。2マス進む' : 'あなたの探したXを、ひとことで';
@@ -746,6 +748,20 @@ function openPost(no, fromList) {
   count(); $('err').textContent = '';
   show('vPost');
 }
+// おみくじの文字が紙に収まらないとき（画面の低いスマホ）は、文字を少しずつ小さくする
+function fitKuji() {
+  const kb = document.querySelector('#kuji .kb'); if (!kb) return;
+  const lk = kb.querySelector('.luck'), mn = kb.querySelector('.main');
+  // 動きの途中でも正しく測れるよう、変形の影響を受けない offset で測る
+  const bad = () => {
+    if ([...kb.children].some(c => c.offsetLeft < -1 || c.offsetLeft + c.offsetWidth > kb.clientWidth + 1)) return true;
+    if ([mn, kb.querySelector('.odai')].some(c => c && (c.scrollWidth > c.offsetWidth + 1 || c.scrollHeight > c.offsetHeight + 1))) return true;
+    if (lk && mn && lk.offsetLeft + lk.offsetWidth > mn.offsetLeft + 1) return true;
+    return false; };
+  let s = 1; kb.style.setProperty('--ks', s);
+  for (let i = 0; i < 8 && bad(); i++) { s -= 0.06; kb.style.setProperty('--ks', s.toFixed(2)); }
+}
+window.addEventListener('resize', () => { if (!$('vPost').hidden) fitKuji(); });
 function count() { const n = $('txt').value.trim().length; $('cnt').textContent = n + ' / ' + MAX; $('cnt').classList.toggle('over', n > MAX); $('send').disabled = !n || n > MAX || !D.conf; }
 $('txt').addEventListener('input', count);
 let sending = false;
@@ -797,7 +813,7 @@ function honoAnim(m, text) {
   const sg = m.x === 'すごろく';
   const wrap = document.querySelector('.wrap');
   const ov = document.createElement('div'); ov.id = 'hono';
-  ov.innerHTML = '<div class="hw"><div class="hh"><img class="hhero" src="hero.jpg" alt=""></div>'
+  ov.innerHTML = '<div class="hw"><div class="hh"><img class="hhero" src="hero.jpg?v=1222" alt=""></div>'
     + '<div class="shime"><img src="shime_phone.webp" alt=""></div><h1>奉納しています</h1></div><div class="glow"></div>'
     + '<div class="fly"><div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x || '') + 'のX') + '</span><div class="q">' + esc(qOf(m)) + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div></div>';
   document.body.appendChild(ov); fitEma(ov);
