@@ -223,6 +223,8 @@ h1{margin-top:4px}
   --spring2:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}
 /* 背景は従来の正月（紅・金の雲・青海波）のまま */
 body.compact .hero{height:132px}
+#vPost h1{font-size:19px;padding:6px 0 5px}
+body.compact:has(#vPost:not([hidden])) .hero{height:84px}
 .hero{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
 #hono .hhero{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
 .shime{margin-top:-34px;position:relative;z-index:2}
@@ -260,7 +262,7 @@ button:active,.btn:active,.promo:active{transform:scale(.96);transition-duration
 .ema.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .7s var(--spring)}
 
 /* ===== おみくじ（実物と同じ縦長・縦書きの紙） ===== */
-.kuji{position:relative;width:min(64vw,240px);margin:12px auto 0;background:#fff;color:var(--mag);border-radius:3px;padding:16px 16px 18px;
+.kuji{position:relative;width:min(54vw,214px);margin:12px auto 0;background:#fff;color:var(--mag);border-radius:3px;padding:16px 16px 18px;
   box-shadow:0 18px 40px rgba(0,0,0,.35);font-family:var(--mincho);transform-origin:50% 0;text-align:left}
 .kuji:before{content:"";position:absolute;inset:6px;border:2px solid var(--mag);pointer-events:none}
 .kuji:after{content:"";position:absolute;inset:10px;border:1px solid var(--mag);pointer-events:none}
@@ -272,7 +274,7 @@ button:active,.btn:active,.promo:active{transform:scale(.96);transition-duration
 .kuji .kh .ban{order:3;flex-basis:100%;text-align:center;font-weight:800;font-size:21px;letter-spacing:.24em}
 .kuji .kh .cat{font:900 10.5px var(--sans);color:#fff;background:var(--mag);padding:2px 8px;border-radius:999px;letter-spacing:.06em;white-space:nowrap}
 /* 本文は縦書き（右から左へ）。運勢は左下に大きく */
-.kuji .kb{position:relative;width:calc(100% - 8px);box-sizing:border-box;height:clamp(210px,calc(100vh - 345px),320px);height:clamp(210px,calc(100svh - 345px),320px);margin:12px 4px 0;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:mixed}
+.kuji .kb{position:relative;width:calc(100% - 8px);box-sizing:border-box;height:clamp(250px,calc(100vh - 290px),430px);height:clamp(250px,calc(100svh - 290px),430px);margin:12px 4px 0;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:mixed}
 .kuji .main{margin:0 0 0 6px;font-weight:800;font-size:calc(19px * var(--ks,1));line-height:1.68;letter-spacing:.06em;color:var(--mag)}
 .kuji .odai{margin:0;border:0;padding:18px 0 0;inline-size:calc(100% - 124px);font-weight:600;font-size:calc(12.5px * var(--ks,1));line-height:1.75;letter-spacing:.04em;color:var(--mag)}
 .kuji .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
@@ -316,6 +318,22 @@ header{overflow:hidden}
 .sform .sin{min-width:0}
 .sform input{width:100%}
 #toast{max-width:calc(100vw - 32px)}
+
+/* ===== 自分の奉納の取り消し ===== */
+.ema .del{border:1px solid rgba(110,30,20,.35);background:rgba(255,255,255,.65);color:#7a3a2a;border-radius:999px;font:900 2.6cqw var(--sans);padding:.6cqw 2.4cqw;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.delone{display:block;margin:10px auto 0;border:0;background:none;color:#fdeedf;font:700 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+.sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet .sh-bg{position:absolute;inset:0;background:rgba(20,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
+.sheet .sh-box{position:relative;width:min(100%,520px);background:rgba(255,250,244,.96);color:var(--ink);border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 30px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .45s var(--spring)}
+@supports (transition-timing-function:linear(0,1)){.sheet .sh-box{transition-timing-function:var(--spring2)}}
+.sheet.on .sh-bg{opacity:1}.sheet.on .sh-box{transform:none}
+.sheet .sh-t{font:900 17px var(--sans);text-align:center;color:var(--wine-d)}
+.sheet .sh-q{margin:12px 0 6px;padding:10px 12px;border-radius:12px;background:#f3e7d6;font:600 15px/1.6 var(--brush);color:var(--ink)}
+.sheet .sh-n{font-size:12.5px;line-height:1.7;color:#6b4a3a;margin:8px 2px 4px}
+.sheet .btn{margin-top:10px}
+.sheet .btn.g{color:var(--wine-d)!important;border-color:rgba(110,30,20,.3)!important;background:transparent!important;box-shadow:none}
+.sheet .btn.danger{background:#8E1E12;color:#fff;border:0}
 @media (prefers-reduced-motion:reduce){
   .kuji.open,.kuji.open *,.done.play #luck,.ema.rv{animation:none!important;opacity:1!important;transform:none!important}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
@@ -395,6 +413,7 @@ header{overflow:hidden}
       <div id="luck" hidden></div>
       <p>奉納ありがとうございました。<br>あなたのXは、まもなくRKKCSブースのモニターに<br>絵馬として並びます。</p>
       <div class="list" id="mineCard" style="margin-top:16px;text-align:left"></div>
+      <div id="delWrap"></div>
       <a class="btn p" id="toList" href="#">みんなの探したXを見る</a>
       <button class="btn g" data-go="mine">あなたの奉納を見る</button>
       <a class="btn x" id="share" target="_blank" rel="noopener">RKKCS X神社をXに投稿しよう</a>
@@ -573,9 +592,10 @@ function syncLiked() {
 /* ---- 一覧 ---- */
 function allItems() {
   const ids = new Set(D.items.map(i => i.text + '|' + i.no));
-  const MINE = MYPOSTS.filter(m => !ids.has(m.text + '|' + m.no) && Date.now() - m.ts < 3 * 3600e3);  // まだ反映されていない自分の奉納
+  const MINE = MYPOSTS.filter(m => !m.del && !ids.has(m.text + '|' + m.no) && Date.now() - m.ts < 3 * 3600e3);  // まだ反映されていない自分の奉納
   const mine = MINE.map((m, i) => { const ms = D.master.find(x => x.no === String(m.no)) || {}; return { id: 'mine' + i, mine: true, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0 }; });
-  return mine.concat(D.items);
+  const DK = delSet();
+  return mine.concat(D.items.filter(i => !DK.has(i.text + '|' + i.no)));   // 取り消した自分の奉納は、反映を待たずに隠す
 }
 /* 絵馬の形は固定。文字があふれる場合だけ、文字を少しずつ小さくする */
 function fitEma(root) {
@@ -611,12 +631,12 @@ function renderMine() {
   const byKey = {};
   D.items.forEach(i => { (byKey[i.text + '|' + i.no] = byKey[i.text + '|' + i.no] || []).push(i); });
   const used = {};
-  const list = MYPOSTS.map(m => {
+  const list = MYPOSTS.filter(m => !m.del).map(m => {
     const k = m.text + '|' + m.no, arr = byKey[k] || [], n = used[k] || 0; used[k] = n + 1;
     const hit = arr[n];
-    if (hit) return Object.assign({}, hit, { ts: m.ts });
+    if (hit) return Object.assign({}, hit, { ts: m.ts, dk: !!m.key });
     const ms = D.master.find(x => x.no === String(m.no)) || {};
-    return { id: 'p' + m.ts, mine: Date.now() - m.ts < 3 * 3600e3, gone: Date.now() - m.ts >= 3 * 3600e3, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0 };
+    return { id: 'p' + m.ts, mine: Date.now() - m.ts < 3 * 3600e3, gone: Date.now() - m.ts >= 3 * 3600e3, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0, dk: !!m.key };
   });
   const total = list.reduce((a, i) => a + (i.mine || i.gone ? 0 : likeCount(i)), 0);
   $('mineSub').innerHTML = list.length ? 'このスマホで奉納したXと、ついた♡の数です' + (total ? '<br>もらった♥の合計 <b>' + total + '</b>' : '') : '';
@@ -628,7 +648,7 @@ function renderMine() {
       + (it.mine ? '<span class="mine">反映待ち</span>' : it.gone ? '<span class="mine">一覧には表示されていません</span>' : '')
       + '<div class="q">' + esc(qOf(it)) + '</div></div>'
       + '<div class="a' + lenCls(it.text) + '">' + esc(it.text) + '</div>'
-      + '<div class="ft"><span class="t">' + fmt(it.ts) + '</span>' + (pend ? '' : '<span class="lkv">♥ ' + likeCount(it) + '</span>') + '</div></div></div>';
+      + '<div class="ft"><span class="t">' + fmt(it.ts) + '</span>' + (it.dk ? '<button class="del" data-del="' + it.ts + '">取り消す</button>' : '') + (pend ? '' : '<span class="lkv">♥ ' + likeCount(it) + '</span>') + '</div></div></div>';
   }).join('');
   fitEma(box);
 }
@@ -685,7 +705,7 @@ async function loadArch() {
     const r = await fetch('all.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
     const d = await r.json();
     const ms = {}; D.master.forEach(m => ms[m.no] = m);
-    ARCH = (d.items || []).map(a => { const m = ms[String(a[1])] || {}; return { id: a[0], no: String(a[1]), x: m.x || '', odai: m.odai || '', text: a[2], ts: a[3], likes: a[4] || 0, k: fold(a[2]) }; });
+    ARCH = (d.items || []).map(a => { const m = ms[String(a[1])] || {}; return { id: a[0], no: String(a[1]), x: m.x || '', odai: m.odai || '', text: a[2], ts: a[3], likes: a[4] || 0, k: fold(a[2]) }; }).filter(a => !delSet().has(a.text + '|' + a.no));
     archAt = Date.now();
   } catch (e) {
     if (!ARCH) ARCH = D.items.map(i => Object.assign({ k: fold(i.text) }, i));   // 読めないときは一覧の分だけでさがす
@@ -762,6 +782,38 @@ function fitKuji() {
   for (let i = 0; i < 8 && bad(); i++) { s -= 0.06; kb.style.setProperty('--ks', s.toFixed(2)); }
 }
 window.addEventListener('resize', () => { if (!$('vPost').hidden) fitKuji(); });
+// ---- 自分の奉納の取り消し ----
+// 奉納するときに、このスマホだけが持つ「取り消し用の鍵」を作って一緒に送る。取り消すときは鍵を送り、受け取り側で一致した投稿を非表示にする
+function canDel() { return !!(D.conf && D.conf.post && D.conf.post.key && D.conf.like && D.conf.like.dev); }
+function newKey() { const a = new Uint8Array(20), c = 'abcdefghijklmnopqrstuvwxyz0123456789'; (window.crypto || window.msCrypto).getRandomValues(a); return Array.from(a, x => c[x % 36]).join(''); }
+function delSet() { return new Set(MYPOSTS.filter(m => m.del).map(m => m.text + '|' + m.no)); }
+function confirmDel(m) {
+  return new Promise(res => {
+    const ov = document.createElement('div'); ov.className = 'sheet';
+    ov.innerHTML = '<div class="sh-bg"></div><div class="sh-box" role="dialog" aria-modal="true" aria-label="奉納の取り消し">'
+      + '<div class="sh-t">この奉納を取り消しますか？</div><div class="sh-q">' + esc(m.text) + '</div>'
+      + '<p class="sh-n">取り消すと、みんなの一覧とRKKCSブースのモニターから消えます（反映まで1〜2分）。取り消した奉納は元に戻せません。</p>'
+      + '<button class="btn danger sh-ok">取り消す</button><button class="btn g sh-no">やめる</button></div>';
+    document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('on'));
+    const close = v => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 300); res(v); };
+    ov.querySelector('.sh-ok').onclick = () => close(true);
+    ov.querySelector('.sh-no').onclick = () => close(false);
+    ov.querySelector('.sh-bg').onclick = () => close(false);
+  });
+}
+async function delPost(ts) {
+  const m = MYPOSTS.find(x => x.ts === ts); if (!m || !m.key || m.del || !canDel()) return;
+  if (!(await confirmDel(m))) return;
+  const l = D.conf.like;
+  try { await sendForm(l.url, { [l.id]: 'del', [l.delta]: 'del', [l.dev]: m.key }); }
+  catch (e) { toast('送信できませんでした。通信状態を確認して、もう一度お試しください。'); return; }
+  m.del = Date.now(); store.set('xj3_myposts', MYPOSTS);
+  if (ARCH) ARCH = ARCH.filter(a => !(a.text === m.text && a.no === String(m.no)));
+  if (!REDUCE && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+  toast('取り消しました。\n1〜2分で一覧とモニターから消えます。');
+  if (!$('vDone').hidden) { $('delWrap').innerHTML = ''; nav({ v: 'mine' }, false); } else { renderMine(); render(); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { e.preventDefault(); e.stopPropagation(); delPost(Number(b.dataset.del)); } }, true);
 function count() { const n = $('txt').value.trim().length; $('cnt').textContent = n + ' / ' + MAX; $('cnt').classList.toggle('over', n > MAX); $('send').disabled = !n || n > MAX || !D.conf; }
 $('txt').addEventListener('input', count);
 let sending = false;
@@ -769,7 +821,7 @@ let sending = false;
    ・NGワードや判定ルールを公開ページに置かないため（ルールを見て、すり抜け方を考えられないように）
    ・内容に問題がある投稿も受け付けたうえで、社内で「非表示」として記録します */
 function checkText(t) {
-  if (MYPOSTS.some(m => m.text === t)) return '同じXはすでに奉納しています。';
+  if (MYPOSTS.some(m => m.text === t && !m.del)) return '同じXはすでに奉納しています。';
   const now = Date.now(), last = MYPOSTS[0];
   if (last && now - last.ts < 30e3) return '続けて奉納するときは、30秒ほど時間をおいてください。';
   if (MYPOSTS.filter(m => now - m.ts < 3600e3).length >= 10) return '1時間に奉納できるのは10件までです。また後でお願いします。';
@@ -784,15 +836,16 @@ $('send').onclick = async () => {
   $('err').textContent = '';
   sending = true; $('send').disabled = true; $('send').textContent = '奉納しています…';
   try {
-    const c = D.conf.post;
+    const c = D.conf.post; const dkey = canDel() ? newKey() : '';
     const m0 = D.master.find(x => x.no === postNo) || {};
     const anim = honoAnim(m0, text);                       // 送信と同時に「吸い込まれる」演出を始める
-    try { await sendForm(c.url, { [c.no]: postNo, [c.text]: text }); }
+    try { await sendForm(c.url, Object.assign({ [c.no]: postNo, [c.text]: text }, dkey ? { [c.key]: dkey } : {})); }
     catch (e2) { anim.cancel(); throw e2; }
     await anim.done;
-    MYPOSTS.unshift({ no: postNo, text: text, ts: Date.now() }); MYPOSTS = MYPOSTS.slice(0, 100); store.set('xj3_myposts', MYPOSTS);
+    const myTs = Date.now(); MYPOSTS.unshift(Object.assign({ no: postNo, text: text, ts: myTs }, dkey ? { key: dkey } : {})); MYPOSTS = MYPOSTS.slice(0, 100); store.set('xj3_myposts', MYPOSTS);
     const m = D.master.find(x => x.no === postNo) || {}, sg = m.x === 'すごろく';
     $('mineCard').innerHTML = '<div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x) + 'のX') + '</span><div class="q">' + esc(qOf(m)) + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div>';
+    $('delWrap').innerHTML = dkey ? '<button class="delone" data-del="' + myTs + '">この奉納を取り消す</button>' : '';
     const lk2 = luckOf(m.odai);
     $('luck').hidden = !lk2 || sg;
     $('luck').innerHTML = lk2 ? '<div class="l1">第' + kan[Number(m.no)] + '番の運勢は</div><div class="l2">' + lk2 + '</div>' : '';
