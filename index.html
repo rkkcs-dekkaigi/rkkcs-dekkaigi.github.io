@@ -275,10 +275,11 @@ button:active,.btn:active,.promo:active{transform:scale(.96);transition-duration
 .kuji .kh .cat{font:900 10.5px var(--sans);color:#fff;background:var(--mag);padding:2px 8px;border-radius:999px;letter-spacing:.06em;white-space:nowrap}
 /* 本文は縦書き（右から左へ）。運勢は左下に大きく */
 .kuji .kb{position:relative;width:calc(100% - 8px);box-sizing:border-box;height:clamp(250px,calc(100vh - 290px),430px);height:clamp(250px,calc(100svh - 290px),430px);margin:12px 4px 0;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:mixed}
-.kuji .main{margin:0 0 0 6px;font-weight:800;font-size:calc(19px * var(--ks,1));line-height:1.68;letter-spacing:.06em;color:var(--mag)}
-.kuji .odai{margin:0;border:0;padding:18px 0 0;inline-size:calc(100% - 124px);font-weight:600;font-size:calc(12.5px * var(--ks,1));line-height:1.75;letter-spacing:.04em;color:var(--mag)}
+.kuji .main{margin:0;font-weight:800;line-height:1.5;letter-spacing:.03em;color:var(--mag)}
+.kuji .odai{margin:0;border:0;padding:0;font-weight:600;line-height:1.6;letter-spacing:.02em;color:var(--mag)}
+.kuji .ln{display:block;white-space:nowrap}
 .kuji .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
-.kuji .luck{position:absolute;left:2px;bottom:0;font-weight:800;font-size:38px;line-height:1;letter-spacing:.02em;color:var(--mag);white-space:nowrap}
+.kuji .luck{position:absolute;left:0;bottom:0;font-weight:800;font-size:40px;line-height:1;letter-spacing:.02em;color:var(--mag);white-space:nowrap}
 .kuji .sg{writing-mode:horizontal-tb;font-size:15px;line-height:1.7}
 /* 開いたときの動き：紙がひらき、文字が順に出て、最後に運勢がポンと出る */
 .kuji.open{animation:kOpen .8s var(--spring) both}
@@ -365,7 +366,7 @@ header{overflow:hidden}
   <section id="vMine" hidden>
     <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
     <h1>あなたの奉納</h1>
-    <div class="sub" id="mineSub">このスマホで奉納したXと、ついた♡の数です</div>
+    <div class="sub" id="mineSub"></div>
     <div class="list" id="mineList"></div>
     <div class="note">この端末のブラウザに記録しています。別のスマホやブラウザで奉納したXは表示されません。<br>新しい奉納と♡は、1〜2分ほどで反映されます。</div>
     <button class="btn g" data-go="back">みんなの探したXに戻る</button>
@@ -375,7 +376,7 @@ header{overflow:hidden}
   <section id="vSearch" hidden>
     <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
     <h1>Xをさがす</h1>
-    <div class="sub">「こんなX、ほかの人も探してる？」<br>キーワードで、これまでの奉納をさがせます</div>
+    <div class="sub">キーワードでこれまでの奉納を探せます。</div>
     <form class="sform" id="sForm" role="search"><label class="sin"><svg width="18" height="18" viewBox="0 0 24 24" style="color:#b08a60" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="sQ" type="search" maxlength="40" placeholder="例：決裁　会議" enterkeyhint="search" autocomplete="off" aria-label="キーワード"></label><button type="submit">さがす</button></form>
     <div class="chips" id="sChips"></div>
     <div class="sinfo" id="sInfo"></div>
@@ -403,7 +404,7 @@ header{overflow:hidden}
     <button class="btn p" id="send">奉納する</button>
     <div class="err" id="err"></div>
     <div class="note">お名前・メールアドレス・電話番号など、個人が特定できる内容は書かないでください。<br>不適切な内容は表示されないことがあります。</div>
-    <button class="btn g" id="backList" data-go="back" hidden>みんなの探したXに戻る</button>
+    <button class="btn g" id="backList" data-go="pick" hidden>お題一覧に戻る</button>
   </section>
 
   <!-- 奉納完了 -->
@@ -416,13 +417,11 @@ header{overflow:hidden}
       <div id="delWrap"></div>
       <a class="btn p" id="toList" href="#">みんなの探したXを見る</a>
       <button class="btn g" data-go="mine">あなたの奉納を見る</button>
-      <a class="btn x" id="share" target="_blank" rel="noopener">RKKCS X神社をXに投稿しよう</a>
     </div>
   </section>
 
   <footer>
-    デッカイギ2027　RKKCSブース「RKKCS X神社」<br>
-    #デッカイギ　#RKKCSでXを拾った<br>
+    デッカイギ2027「RKKCS X神社」<br>
     <a href="https://www.rkkcs.co.jp/" target="_blank" rel="noopener">株式会社RKKCS</a>
   </footer>
 </div>
@@ -639,7 +638,7 @@ function renderMine() {
     return { id: 'p' + m.ts, mine: Date.now() - m.ts < 3 * 3600e3, gone: Date.now() - m.ts >= 3 * 3600e3, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0, dk: !!m.key };
   });
   const total = list.reduce((a, i) => a + (i.mine || i.gone ? 0 : likeCount(i)), 0);
-  $('mineSub').innerHTML = list.length ? 'このスマホで奉納したXと、ついた♡の数です' + (total ? '<br>もらった♥の合計 <b>' + total + '</b>' : '') : '';
+  $('mineSub').innerHTML = total ? 'もらった♥の合計 <b>' + total + '</b>' : '';
   const box = $('mineList');
   if (!list.length) { box.innerHTML = '<div class="empty">まだ奉納していません。<br>このスマホで奉納したXが、ここに並びます。</div>'; return; }
   box.innerHTML = list.map(it => {
@@ -755,11 +754,12 @@ function openPost(no, fromList) {
   const sg = m.x === 'すごろく';
   const lk = luckOf(m.odai);
   const tate = t => esc(t).replace(/[0-9０-９]{1,2}/g, d => '<span class="tcy">' + d + '</span>');   // 縦書きで数字を縦向きに
+  const cols = t => lnHTML(kujiLines(t));
   $('kuji').innerHTML = sg ? '<div class="kh"><span class="ban">X探しすごろく</span></div><div class="sg">' + esc(m.odai) + '</div>'
     : '<i class="xc a">X</i><i class="xc b">X</i><i class="xc c">X</i><i class="xc d">X</i>'
     + '<div class="kh"><span class="sha">RKKCS<br>X神社</span><span class="ban">第' + kan[Number(m.no)] + '番</span><span class="cat">' + esc(m.x) + 'のX</span></div>'
-    + '<div class="kb">' + (m.main ? '<div class="main">' + tate(m.main) + '</div>' : '')
-    + '<div class="odai">' + tate(subOf(m.odai)) + '</div>' + (lk ? '<div class="luck">' + lk + '</div>' : '') + '</div>';
+    + '<div class="kb">' + (m.main ? '<div class="main" data-t="' + esc(m.main) + '">' + cols(m.main) + '</div>' : '')
+    + '<div class="odai" data-t="' + esc(subOf(m.odai)) + '">' + cols(subOf(m.odai)) + '</div>' + (lk ? '<div class="luck">' + lk + '</div>' : '') + '</div>';
   requestAnimationFrame(() => fitKuji());   // 画面を表示してから大きさを測る
   const kj = $('kuji'); kj.classList.remove('open'); void kj.offsetWidth; kj.classList.add('open');
   if (lk && !REDUCE && navigator.vibrate) setTimeout(() => { try { navigator.vibrate(10); } catch (e) {} }, 700);
@@ -768,18 +768,88 @@ function openPost(no, fromList) {
   count(); $('err').textContent = '';
   show('vPost');
 }
-// おみくじの文字が紙に収まらないとき（画面の低いスマホ）は、文字を少しずつ小さくする
+// ---- おみくじの改行 ----
+// 印刷したおみくじと同じ位置で改行する。お題マスタの文言が変わって一致しないときは、句読点などの区切りで自動で改行する
+const KUJI_LINES = {
+  '企画書が旅に出たまま、季節がひとつ過ぎました。': ['企画書が旅に出たまま、', '季節がひとつ過ぎました。'],
+  '企画の熱量を冷ました「長すぎる決裁ルート」を投稿すると…': ['企画の熱量を冷ました', '「長すぎる決裁ルート」を投稿すると…'],
+  '根拠法令を探して、今日も資料の海で遭難中。': ['根拠法令を探して、', '今日も資料の海で遭難中。'],
+  'このままだと遭難が続き大凶。一番探すのに苦労した根拠を投稿すると…': ['このままだと遭難が続き大凶。', '一番探すのに苦労した根拠を', '投稿すると…'],
+  '業務で最も手強いのは、庁内の「お隣さん」との交渉です。': ['業務で最も手強いのは、', '庁内の「お隣さん」との交渉です。'],
+  '去年一番しんどかった「調整」を投稿すると…': ['去年一番しんどかった', '「調整」を投稿すると…'],
+  'データを一から集めていたら…隣の課がとっくに持っていた。': ['データを一から集めていたら…', '隣の課がとっくに持っていた。'],
+  '共有されない「庁内のお宝データ」を投稿すると…': ['共有されない', '「庁内のお宝データ」を投稿すると…'],
+  '同じ内容を、3つのシステムに手入力。': ['同じ内容を、', '3つのシステムに手入力。'],
+  'このままでは凶。一番ムダだと思う「作業」を投稿すると…': ['このままでは凶。', '一番ムダだと思う', '「作業」を投稿すると…'],
+  'なぜこの順番なのか…答えは3代前の担当者の頭の中。': ['なぜこの順番なのか…', '答えは3代前の担当者の頭の中。'],
+  '解読だけで一日が終わる。前任者から引き継いだ「謎の手順」を投稿すると…': ['解読だけで一日が終わる。', '前任者から引き継いだ', '「謎の手順」を投稿すると…'],
+  '「ではこの案については今後検討します」実際のところ、「やりません」': ['「ではこの案については', '今後検討します」', '実際のところ、「やりません」'],
+  '「検討」によって企画が頓挫した内容を投稿すると…': ['「検討」によって企画が頓挫した', '内容を投稿すると…'],
+  '「アイデアは良いけど、前例がないからなあ」でボツに。': ['「アイデアは良いけど、', '前例がないからなあ」でボツに。'],
+  '悪魔の言葉「前例がない」で止まったアイデアを投稿すると…': ['悪魔の言葉「前例がない」で', '止まったアイデアを', '投稿すると…'],
+  '変えたいルールは山ほど。変えられたルールはゼロ。': ['変えたいルールは山ほど。', '変えられたルールはゼロ。'],
+  '一つだけ変えられるなら、変えたい「ルール」を投稿すると…': ['一つだけ変えられるなら、', '変えたい「ルール」を投稿すると…'],
+  '会議を開くための事前説明、のための根回し会議…': ['会議を開くための事前説明、', 'のための根回し会議…'],
+  '会議を開くための事前説明のための根回し会議…': ['会議を開くための事前説明', 'のための根回し会議…'],
+  '会議続きで凶。一つ減らすなら「どの会議」かを投稿すると…': ['会議続きで凶。一つ減らすなら', '「どの会議」かを投稿すると…']
+};
+function lnHTML(lines) { return lines.map(l => '<span class="ln">' + esc(l).replace(/[0-9０-９]{1,2}/g, d => '<span class="tcy">' + d + '</span>') + '</span>').join(''); }
+// 1行が長すぎて小さな字になってしまうとき（画面の低いスマホ）は、日本語の切れ目でさらに分ける
+function splitLine(s, L) {
+  if (s.length <= L) return [s];
+  const cand = [];
+  for (let i = 2; i < s.length - 1; i++) {
+    const a = s[i - 1], b = s[i];
+    let w = 0;
+    if ('、。…！？'.includes(a)) w = 3; else if (a === '」') w = 2.5; else if (b === '「') w = 2.5;
+    else if (s.startsWith('を投稿', i)) w = 2; else if ('をにでがはともの'.includes(a) && !'をにでがはともの'.includes(b)) w = 1;
+    if (w) cand.push({ i, w });
+  }
+  const ok = cand.filter(c => c.i <= L && s.length - c.i <= L);
+  const pick = (ok.length ? ok : cand.filter(c => c.i <= L)).sort((x, y) => (y.w - Math.abs(y.i - s.length / 2) / s.length * 4) - (x.w - Math.abs(x.i - s.length / 2) / s.length * 4))[0];
+  const i = pick ? pick.i : L;
+  return [s.slice(0, i)].concat(splitLine(s.slice(i), L));
+}
+function kujiLines(t) {
+  t = String(t || '').trim(); if (KUJI_LINES[t]) return KUJI_LINES[t];
+  // 自動：「、」「。」「…」「」」「を投稿すると」の前後など、日本語として切れのよいところで区切る
+  const parts = []; t.replace(/(を投稿すると…?)$/, '|$1').split(/([、。…」！？]+|\|)/).forEach(x => { if (!x) return; if (x === '|') parts.push(''); else if (/^[、。…」！？]+$/.test(x) && parts.length) parts[parts.length - 1] += x; else parts.push(x); });   // 古いiPhoneでも動く書き方
+  const target = Math.max(8, Math.ceil(t.length / Math.max(2, Math.ceil(t.length / 15))));
+  const out = []; let cur = '';
+  parts.forEach(x => { if (cur && (cur + x).length > target + 2) { out.push(cur); cur = x; } else cur += x; });
+  if (cur) out.push(cur);
+  return out;
+}
+// ---- おみくじの文字を、紙いっぱいの大きさにする ----
+// 一番長い行が紙の高さにちょうど収まる大きさにして、余白を減らす。横幅が足りなければ全体を縮める
 function fitKuji() {
   const kb = document.querySelector('#kuji .kb'); if (!kb) return;
-  const lk = kb.querySelector('.luck'), mn = kb.querySelector('.main');
-  // 動きの途中でも正しく測れるよう、変形の影響を受けない offset で測る
-  const bad = () => {
-    if ([...kb.children].some(c => c.offsetLeft < -1 || c.offsetLeft + c.offsetWidth > kb.clientWidth + 1)) return true;
-    if ([mn, kb.querySelector('.odai')].some(c => c && (c.scrollWidth > c.offsetWidth + 1 || c.scrollHeight > c.offsetHeight + 1))) return true;
-    if (lk && mn && lk.offsetLeft + lk.offsetWidth > mn.offsetLeft + 1) return true;
-    return false; };
-  let s = 1; kb.style.setProperty('--ks', s);
-  for (let i = 0; i < 8 && bad(); i++) { s -= 0.06; kb.style.setProperty('--ks', s.toFixed(2)); }
+  const mn = kb.querySelector('.main'), od = kb.querySelector('.odai'), lk = kb.querySelector('.luck');
+  const H = kb.clientHeight, W = kb.clientWidth; if (!H || !W || !od) return;
+  const lns = el => el ? [...el.querySelectorAll('.ln')] : [];
+  const chars = l => l.textContent.replace(/[0-9０-９]{1,2}/g, '0').length;
+  const maxLen = el => Math.max(1, ...lns(el).map(chars));
+  if (lk) lk.style.fontSize = Math.max(28, Math.min(40, H * .1)).toFixed(0) + 'px';   // 運勢の字も紙の高さに合わせる
+  const lkH = lk ? lk.offsetHeight + 10 : 0;
+  od.style.height = (H - lkH) + 'px';                  // お題は、運勢の上まで
+  const reflow = (el, minFs, avail) => {                // 字が小さくなりすぎる行は、切れ目でさらに分ける
+    if (!el) return; const base = kujiLines(el.dataset.t || '');
+    const L = Math.max(6, Math.floor(avail / (minFs * 1.03)));
+    el.innerHTML = lnHTML([].concat(...base.map(s => splitLine(s, L))));
+  };
+  reflow(mn, 17, H); reflow(od, 11.5, H - lkH);
+  let mf = Math.min(30, H / (maxLen(mn) * 1.03 + .3));
+  let sf = Math.min(18, (H - lkH) / (maxLen(od) * 1.02 + .3), Math.max(mf * .72, 12));
+  const width = () => lns(mn).length * mf * 1.5 + lns(od).length * sf * 1.6;
+  for (let i = 0; i < 40 && width() > W - 6; i++) { mf *= .97; sf *= .97; }
+  if (mn) mn.style.fontSize = mf.toFixed(1) + 'px'; od.style.fontSize = sf.toFixed(1) + 'px';
+  // 実際に並べて、はみ出していれば少しずつ縮める（動きの途中でも正しく測れるよう offset で測る）
+  const bad = () => lns(mn).concat(lns(od)).some(l => l.scrollHeight > l.parentNode.clientHeight + 1)
+    || [...kb.children].some(c => c !== lk && (c.offsetLeft < -1 || c.offsetLeft + c.offsetWidth > W + 1));
+  for (let i = 0; i < 20 && bad(); i++) { mf *= .96; sf *= .96; if (mn) mn.style.fontSize = mf.toFixed(1) + 'px'; od.style.fontSize = sf.toFixed(1) + 'px'; }
+  // 余った横幅を、本文とお題の間・右端に分けて、すき間を均等に
+  const used = (mn ? mn.offsetWidth : 0) + od.offsetWidth, free = Math.max(0, W - used - 2);
+  if (mn) { mn.style.marginRight = (free * .25).toFixed(1) + 'px'; mn.style.marginLeft = (free * .45).toFixed(1) + 'px'; }
 }
 window.addEventListener('resize', () => { if (!$('vPost').hidden) fitKuji(); });
 // ---- 自分の奉納の取り消し ----
@@ -856,7 +926,6 @@ $('send').onclick = async () => {
     $('err').textContent = '送信できませんでした。通信状態を確認して、もう一度お試しください。';
   } finally { sending = false; $('send').textContent = '奉納する'; count(); }
 };
-$('share').href = 'https://x.com/intent/post?text=' + encodeURIComponent('デッカイギ2027のRKKCSブース「RKKCS X神社」で、落としたXを探しました！') + '&url=' + encodeURIComponent(SITE) + '&hashtags=' + encodeURIComponent('デッカイギ,RKKCSでXを拾った');
 
 /* ---- 奉納の演出：絵馬が鳥居の奥（社殿）へ吸い込まれる ---- */
 const HERO_W = 900, HERO_H = 1008, SHRINE = { x: 0.5, y: 0.665 };   // 鳥居の絵（hero.jpg）の中の、社殿の扉の位置
