@@ -490,8 +490,11 @@ function show(v) {
 function show0(v) {
   ['vList', 'vPick', 'vPost', 'vDone', 'vMine', 'vSearch'].forEach(id => $(id).hidden = (id !== v));
   document.body.classList.toggle('compact', v !== 'vList');
-  requestAnimationFrame(() => { fitEma(); reveal(); });
+  // 画面を切り替えた「あと」にスクロール位置を合わせる（切り替えアニメーション中は画面がまだ入れ替わっていないため）
+  const y = SCROLL_Y; window.scrollTo(0, y);
+  requestAnimationFrame(() => { fitEma(); reveal(); if (y && Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y); });
 }
+let SCROLL_Y = 0;
 // 画面の状態を URL と履歴に記録する。push=true なら「戻る」で前の画面に戻れる
 function nav(state, push) {
   const url = state.v === 'post' ? '?no=' + state.no + (state.fl ? '&from=list' : '')
@@ -499,11 +502,14 @@ function nav(state, push) {
   // 今の画面のスクロール位置を覚えておく（戻ったときに元の位置へ）
   const curState = Object.assign({}, history.state || {}, { y: window.scrollY });
   history.replaceState(curState, '', location.href);
+  // 「戻る」ボタン用に、ひとつ前の画面を覚えておく
+  if (push) state = Object.assign({}, state, { prev: (history.state && history.state.v) || stateFromUrl().v });
   if (push) history.pushState(state, '', url); else history.replaceState(state, '', url);
   render_(state, 0);
 }
 function render_(st, y) {
   st = st || { v: 'list' };
+  SCROLL_Y = y || 0;
   if (st.v === 'post' && st.no) { openPost(st.no, !!st.fl); }
   else if (st.v === 'pick') { buildPick(); show('vPick'); }
   else if (st.v === 'mine') { renderMine(); show('vMine'); }
@@ -511,7 +517,9 @@ function render_(st, y) {
   else if (st.v === 'done') { show('vDone'); playStamp(); }
   else { show('vList'); render(); }
   window.scrollTo(0, y || 0);
+  SCROLL_Y_RESET();
 }
+function SCROLL_Y_RESET() { const y = SCROLL_Y; setTimeout(() => { if (SCROLL_Y === y) SCROLL_Y = 0; }, 800); }
 window.addEventListener('popstate', e => { const st = e.state || stateFromUrl(); render_(st, st.y || 0); });
 function stateFromUrl() {
   const q = new URLSearchParams(location.search);
@@ -526,7 +534,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   e.preventDefault();
   const g = b.dataset.go;
-  if (g === 'back') { history.back(); return; }
+  // 一覧から来たときは履歴を戻る（スクロール位置も戻る）。奉納完了の画面などから来たときは一覧を開く
+  if (g === 'back') { if ((history.state || {}).prev === 'list') history.back(); else nav({ v: 'list' }, true); return; }
   nav({ v: g === 'pick' || g === 'mine' || g === 'search' ? g : 'list' }, true);
 });
 $('home').onclick = () => { if (!$('vPost').hidden && !postFromList) return; nav({ v: 'list' }, true); };
