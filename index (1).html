@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>RKKCS X神社 〜落としたX、ここで探そう。〜</title>
+<meta name="description" content="デッカイギ2027 RKKCSブース「RKKCS X神社」。Xみくじのお題に答えて、あなたのXを奉納しよう。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#C8372D;--wine-d:#8E1E12;--shu:#D9452B;--washi:#FBF6EE;--gold:#E7C77A;--wood:#E9D3A8;--ink:#2A1A12;
+  --brush:'Yuji Syuku','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#a52a18}
+html,body{color:#fff;font-family:var(--sans);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:transparent}
+body:before{content:"";position:fixed;inset:8px;border:1.5px solid rgba(231,199,122,.75);pointer-events:none;z-index:50}
+body:after{content:"";position:fixed;inset:12px;border:.6px solid rgba(231,199,122,.45);pointer-events:none;z-index:50}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px 120px}
+header{padding:22px 0 6px;text-align:center;cursor:pointer}
+header svg{width:60px;height:auto;display:block;margin:0 auto 6px}
+header .b{font-family:var(--brush);font-size:26px;letter-spacing:.12em;color:var(--gold)}
+header .s{font-size:12px;letter-spacing:.16em;color:#fdeedf;margin-top:4px}
+h1{font-family:var(--brush);font-weight:400;font-size:23px;color:var(--gold);text-align:center;margin:16px 0 4px;letter-spacing:.12em}
+.sub{text-align:center;font-size:12px;color:#fdeedf;margin-bottom:12px;line-height:1.6}
+.sub b{color:var(--gold);font-size:15px}
+.views{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 10px}
+.view{border:1.5px solid rgba(231,199,122,.6);background:rgba(60,4,30,.2);color:#fdeedf;border-radius:12px;padding:9px 0;font:900 14px var(--sans);cursor:pointer}
+.view.on{background:var(--gold);color:var(--wine-d);border-color:var(--gold)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid rgba(231,199,122,.5);color:#fdeedf;background:transparent;border-radius:999px;padding:6px 14px;font:700 13px var(--sans);cursor:pointer}
+.tab.on{background:var(--gold);color:var(--wine-d);border-color:var(--gold)}
+.list{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){.list{grid-template-columns:1fr 1fr}}
+.ema{position:relative;aspect-ratio:800/588;container-type:inline-size;background:url(ema.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 6px 10px rgba(40,0,0,.45));animation:in .45s ease both;color:var(--ink)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ema .bd{position:absolute;left:10.5%;right:10.5%;top:42%;bottom:8%;display:flex;flex-direction:column;overflow:hidden}
+.ema .hd{display:flex;align-items:center;gap:1.6cqw;min-width:0}
+.ema .tag{flex:none;font-size:2.7cqw;font-weight:900;color:#fff;background:var(--wine);padding:.3cqw 1.4cqw;border-radius:.6cqw}
+.ema .tag.sg{background:var(--gold);color:var(--wine-d)}
+.ema .mine{flex:none;font-size:2.3cqw;font-weight:900;color:var(--wine-d);border:1px solid var(--wine-d);padding:.1cqw 1cqw;border-radius:.6cqw}
+.ema .q{flex:1;min-width:0;font-size:2.5cqw;color:#6b4a2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ema .a{flex:1;min-height:0;margin-top:1.4cqw;font-family:var(--brush);font-size:6.2cqw;line-height:1.42;overflow:hidden;overflow-wrap:anywhere;word-break:auto-phrase}
+.ema .a.l1{font-size:5cqw}
+.ema .a.l2{font-size:4.1cqw;word-break:normal}
+.ema .ft{display:flex;align-items:center;justify-content:space-between;margin-top:.6cqw}
+.ema .t{font-size:2.4cqw;color:#8a6a4a}
+.ema .lk{font-size:3.2cqw;padding:.5cqw 2.2cqw .5cqw 1.8cqw;gap:1cqw;border-width:1px}
+.ema .lk .h{font-size:3.8cqw}
+.rank{position:absolute;top:27%;left:1.5%;z-index:2;width:9cqw;height:9cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 4cqw var(--sans);color:#fff;background:#8a6a4a;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.rank.r1{background:linear-gradient(180deg,#F3DDA0,#C9A55A);color:var(--wine-d)}.rank.r2{background:linear-gradient(180deg,#eee,#b5b5b5);color:#333}.rank.r3{background:linear-gradient(180deg,#e7b48a,#b07040)}
+.lk{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(163,25,91,.45);background:rgba(255,255,255,.55);color:var(--wine);border-radius:999px;padding:4px 12px 4px 10px;font:900 14px var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lk .h{font-size:17px;line-height:1;display:inline-block;position:relative}
+.lk.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.lk:disabled{opacity:.6}
+#toast{white-space:pre-line;width:max-content;position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:88vw;background:rgba(60,10,20,.92);color:#fff;font:700 14px/1.6 var(--sans);padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{text-align:center;color:#fdeedf;font-size:14px;padding:40px 0;line-height:1.7}
+.sbtn{grid-column:1/-1;display:flex;align-items:center;gap:8px;border:1.5px solid rgba(231,199,122,.6);background:rgba(255,250,240,.92);color:#8a6a55;border-radius:12px;padding:10px 14px;font:700 14px var(--sans);cursor:pointer;text-align:left}
+.sbtn svg,.sform svg{flex:none}
+.sform{display:flex;gap:8px;margin:6px 0 10px}
+.sform .sin{flex:1;display:flex;align-items:center;gap:8px;background:#fffaf0;border:2px solid var(--gold);border-radius:12px;padding:0 12px}
+.sform input{flex:1;min-width:0;border:0;background:transparent;font:700 16px var(--sans);color:#3a1a10;padding:12px 0;outline:none}
+.sform button{flex:none;border:0;border-radius:12px;background:var(--gold);color:var(--wine-d);font:900 15px var(--sans);padding:0 18px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid rgba(231,199,122,.6);background:transparent;color:#fdeedf;border-radius:999px;padding:5px 12px;font:700 13px var(--sans);cursor:pointer}
+.sinfo{color:#fdeedf;font:700 14px var(--sans);margin:4px 0 10px;text-align:center}
+.more{display:block;margin:18px auto 0;border:1px solid rgba(231,199,122,.6);background:transparent;color:var(--gold);border-radius:999px;padding:10px 28px;font:700 14px var(--sans);cursor:pointer}
+.note{font-size:11.5px;line-height:1.7;color:#f2cdb8;margin-top:10px;text-align:center}
+.fab{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(86vw,420px);text-align:center;background:var(--gold);color:var(--wine-d);border:2px solid #F3DDA0;z-index:60;
+  border-radius:999px;padding:14px 0;font:900 16px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.45);letter-spacing:.06em;cursor:pointer}
+.kuji{background:#FBF6EE;color:var(--ink);border-radius:10px;padding:18px 16px;border-top:8px solid var(--wine);text-align:center;margin-top:8px}
+.kuji .no{font-size:12px;font-weight:900;color:var(--wine);letter-spacing:.15em}
+.kuji .x{display:inline-block;margin-top:6px;font-size:12px;font-weight:900;color:#fff;background:var(--wine);padding:2px 10px;border-radius:3px}
+.kuji .x.sg{background:var(--gold);color:var(--wine-d)}
+.kuji .main{margin-top:12px;font-family:var(--brush);font-size:20px;line-height:1.55;word-break:auto-phrase}
+.kuji .odai{margin-top:10px;border-top:1px dashed rgba(163,25,91,.4);padding-top:10px;font-weight:700;font-size:15px;line-height:1.6;color:var(--wine-d);word-break:auto-phrase}
+.pick{display:grid;gap:10px;margin-top:8px}
+.pick button{display:block;width:100%;text-align:left;background:#FBF6EE;color:var(--ink);border:0;border-left:6px solid var(--wine);border-radius:8px;padding:12px 14px;font:700 14px/1.6 var(--sans);cursor:pointer}
+.pick button small{display:block;font-size:11px;color:var(--wine);font-weight:900;margin-bottom:2px}
+label.lb{display:block;font-size:13px;font-weight:700;color:#fdeedf;margin:16px 0 6px}
+textarea{width:100%;min-height:120px;resize:vertical;border-radius:10px;border:2px solid rgba(231,199,122,.6);background:#fff;color:var(--ink);font:500 16px/1.6 var(--sans);padding:12px}
+.cnt{text-align:right;font-size:12px;color:#f2cdb8;margin-top:4px}.cnt.over{color:#ff9b9b}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:15px 0;font:900 16px var(--sans);margin-top:14px;cursor:pointer;text-decoration:none;letter-spacing:.06em}
+.btn.p{background:var(--gold);color:var(--wine-d);border:2px solid #F3DDA0}
+.btn.p:disabled{opacity:.5}
+.btn.x{background:#000;color:#fff}
+.btn.g{background:transparent;color:var(--gold);border:1px solid rgba(231,199,122,.6)}
+.err{color:#ff9b9b;font-size:13px;margin-top:10px;min-height:1em;text-align:center}
+.done{text-align:center}
+.done .stamp{font-family:var(--brush);font-size:40px;color:var(--gold);letter-spacing:.4em;margin:10px 0 10px}
+.done p{font-size:13px;line-height:1.8;color:#fdeedf}
+footer{text-align:center;font-size:11px;color:rgba(255,255,255,.65);margin-top:28px;line-height:1.9}
+footer a{color:var(--gold)}
+[hidden]{display:none!important}
+.promoTop,.promoBot{margin:6px 0 12px}
+.promoBot{margin-top:18px}
+.promoTop .promo,.promoBot .promo{margin:0}
+.views .view{font-size:13px;padding:9px 0}
+.ema .lkv{font:900 3.4cqw var(--sans);color:var(--wine);background:rgba(255,255,255,.6);border:1px solid rgba(200,55,45,.45);border-radius:999px;padding:.6cqw 2.6cqw}
+#mineSub b{font-size:22px;color:var(--gold)}
+
+.promo{grid-column:1/-1;display:block;width:100%;margin:4px 0;border:2px solid var(--gold);border-radius:14px;cursor:pointer;
+  background:linear-gradient(180deg,#FFFCF5,#F3EADB);color:var(--wine);padding:14px 12px;text-align:center;box-shadow:0 6px 14px rgba(80,10,0,.3);font-family:var(--sans)}
+.promo .p1{display:block;font-size:13px;font-weight:700;color:var(--wine-d)}
+.promo .p2{display:block;font-family:var(--brush);font-size:23px;letter-spacing:.1em;margin:0 0 8px}
+.promo .p3{display:inline-block;font-size:13px;font-weight:900;color:#fff;background:var(--wine);border-radius:999px;padding:5px 18px}
+
+/* 雲がゆっくり漂う（左右に少しだけ） */
+@keyframes drift{from{translate:-10px 0}to{translate:12px 0}}
+#clouds img,header .hc{animation:drift 14s ease-in-out infinite alternate}
+#clouds .c2{animation-duration:17s;animation-delay:-5s}#clouds .c3{animation-duration:19s;animation-delay:-9s}#clouds .c4{animation-duration:15s;animation-delay:-3s}
+header .hc.r{animation-duration:16s;animation-delay:-7s}
+@media (prefers-reduced-motion:reduce){#clouds img,header .hc{animation:none}}
+
+/* ---- 正月：紅白・金の雲・しめ縄・青海波 ---- */
+#clouds{position:fixed;inset:0;z-index:0;pointer-events:none}
+#clouds img{position:absolute;width:min(56vw,330px);opacity:.9;filter:drop-shadow(0 3px 6px rgba(60,5,0,.35))}
+#clouds .c1{left:-24vw;top:40vh}#clouds .c2{right:-26vw;top:58vh;transform:scaleX(-1)}
+#clouds .c3{left:-14vw;bottom:-1vh;width:min(44vw,260px)}#clouds .c4{right:-22vw;bottom:16vh;transform:scaleX(-1)}
+header .hc{position:absolute;bottom:5%;width:52%;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(60,5,0,.4))}
+header .hc.l{left:-10%}header .hc.r{right:-8%;width:40%;transform:scaleX(-1)}
+body.compact header .hc{display:none}
+.shime{margin:-6px -22px 0;line-height:0}
+.shime img{width:100%;height:auto;display:block}
+h1{color:var(--wine);background:linear-gradient(180deg,#FFFCF5,#F3EADB);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  margin:0 -22px 10px;padding:9px 0 7px;text-shadow:none;box-shadow:0 4px 10px rgba(80,10,0,.25)}
+.shime + h1{margin-top:-4px}
+.view.on,.tab.on{background:var(--washi);color:var(--wine);border-color:var(--washi)}
+.view{background:rgba(90,12,4,.4)}
+.tab{background:rgba(90,12,4,.3)}
+
+.ema .hn{border:1px solid rgba(110,15,59,.55);background:rgba(255,255,255,.6);color:var(--wine-d);border-radius:999px;font:900 2.7cqw var(--sans);padding:.7cqw 2.4cqw;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{padding-bottom:40px}
+
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.wrap{position:relative;z-index:1}
+.fx{position:absolute;top:-40px;font-family:'Times New Roman',serif;font-weight:700;color:#FFE7A8;
+  text-shadow:0 0 3px rgba(255,214,120,.7),0 1px 1px rgba(120,60,0,.4);will-change:transform,opacity;
+  animation:fxfall linear infinite}
+.fx i{display:block;font-style:normal;animation:fxsway ease-in-out infinite alternate}
+@keyframes fxfall{0%{transform:translateY(-40px);opacity:0}10%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translateY(calc(100vh + 60px));opacity:0}}
+@keyframes fxsway{from{transform:translateX(-14px) rotate(-18deg)}to{transform:translateX(14px) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+
+#bgl{position:fixed;inset:0;z-index:-1;background:#a52a18 url(bg.jpg?v=1222) center/cover no-repeat}
+#bgl:before{content:"";position:absolute;inset:0;z-index:1;background:url(seigaiha.png) 0 0/80px 40px repeat;opacity:.07}
+#bgl:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(222,74,42,.52) 0%,rgba(200,52,30,.78) 45%,rgba(150,30,16,.9) 100%)}
+header{padding:16px 0 0;margin:0 -22px;text-align:center;cursor:pointer;position:relative}
+.hero{display:block;width:100%;height:auto;max-height:72vh;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+body.compact .hero{height:170px;object-fit:cover;object-position:50% 0}
+h1,.sub,.note,label.lb,.done p,.empty{text-shadow:0 1px 6px rgba(50,0,0,.6)}
+.view{background:rgba(70,5,8,.45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.tab{background:rgba(70,5,8,.35)}
+.tab.on{background:var(--gold)}
+h1{margin-top:4px}
+
+
+/* ===== 小さな動き ===== */
+/* いいね：やわらかなタッチ（押すと少し沈み、ハートがふわっと膨らんで、薄い輪が広がる） */
+.lk{transition:transform .12s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.lk:active{transform:scale(.94)}
+.lk.pop .h{animation:likePop .55s cubic-bezier(.3,1.6,.5,1)}
+.lk.pop .h::after{content:"";position:absolute;left:50%;top:50%;width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;border-radius:50%;border:1.5px solid rgba(231,199,122,.9);animation:likeRing .6s ease-out forwards;pointer-events:none}
+.lk.unpop .h{animation:likeUnpop .3s ease}
+.lk .n{display:inline-block}
+.lk.pop .n{animation:numUp .35s ease}
+@keyframes likePop{0%{transform:scale(.7)}40%{transform:scale(1.28)}65%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes likeRing{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@keyframes likeUnpop{0%{transform:scale(.82)}100%{transform:scale(1)}}
+@keyframes numUp{0%{transform:translateY(.5em);opacity:0}100%{transform:none;opacity:1}}
+
+/* 読み込み中：うっすら光る絵馬と、順番に灯る3つのX */
+.ld{display:grid;gap:14px}
+.ld-ema{position:relative;aspect-ratio:800/588;background:url(ema.webp) center/100% 100% no-repeat;opacity:.42;filter:saturate(.6);overflow:hidden;-webkit-mask:url(ema.webp) center/100% 100% no-repeat;mask:url(ema.webp) center/100% 100% no-repeat}
+.ld-ema::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,236,190,.85) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 1.6s ease-in-out infinite}
+.ld-ema:nth-child(2)::after{animation-delay:.25s}
+.ld-t{display:flex;align-items:center;justify-content:center;gap:8px;color:#fdeedf;font-size:13px;letter-spacing:.1em;margin-top:4px}
+.ld-t i{font:normal 18px var(--brush);color:var(--gold);opacity:.25;animation:xglow 1.2s ease-in-out infinite;text-shadow:0 0 8px rgba(255,220,140,.8)}
+.ld-t i:nth-child(2){animation-delay:.2s}.ld-t i:nth-child(3){animation-delay:.4s}
+.ld-t span{margin-left:6px}
+@keyframes sheen{to{transform:translateX(100%)}}
+@keyframes xglow{0%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* 奉納：絵馬が鳥居の奥（社殿）へ吸い込まれる。いつもの画面と同じ背景・鳥居の絵・しめ縄・見出しを使う */
+#hono{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:all}
+#hono .hw{max-width:720px;margin:0 auto;padding:0 22px}
+#hono .hh{margin:0 -22px;padding-top:16px;position:relative}
+#hono .hhero{display:block;width:100%;height:auto;max-height:72vh;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+#hono h1{margin-top:-4px}
+#hono .glow{position:absolute;width:44vw;max-width:260px;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,246,214,.95) 0%,rgba(255,214,130,.6) 28%,rgba(255,190,90,0) 66%);mix-blend-mode:screen}
+#hono .fly{position:fixed;left:50%;bottom:5vh;width:min(84vw,460px);transform:translateX(-50%);will-change:transform,opacity,filter}
+/* 奉納完了：朱印が押される */
+.done .stamp{position:relative;display:inline-flex;align-items:center;justify-content:center;width:104px;height:104px;margin:16px auto 14px;border:5px solid #C8261A;border-radius:14px;color:#C8261A;background:rgba(255,248,238,.95);font:normal 38px/1 var(--brush);letter-spacing:.06em;writing-mode:vertical-rl;transform:rotate(-8deg);box-shadow:inset 0 0 0 3px rgba(255,248,238,.95),inset 0 0 0 5px #C8261A,0 4px 14px rgba(60,0,0,.35)}
+.done .stamp::after{content:"";position:absolute;inset:-10px;border-radius:22px;border:2px solid rgba(231,199,122,.9);opacity:0;pointer-events:none}
+.done.play .stamp{animation:hanko .62s cubic-bezier(.2,.85,.3,1) both}
+.done.play .stamp::after{animation:hankoRing .7s .34s ease-out both}
+.done.play{animation:thud .28s .33s ease}
+.done.play p,.done.play #mineCard,.done.play .btn{animation:in .5s .6s both}
+@keyframes hanko{0%{transform:scale(2.3) rotate(-22deg);opacity:0}55%{transform:scale(.92) rotate(-8deg);opacity:1}72%{transform:scale(1.04) rotate(-8deg)}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+@keyframes hankoRing{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes thud{0%,100%{transform:none}30%{transform:translateY(3px)}60%{transform:translateY(-1px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .lk.pop .h,.lk.unpop .h,.lk.pop .n,.done.play .stamp,.done.play,.done.play p,.done.play #mineCard,.done.play .btn{animation:none}
+  .lk.pop .h::after,.done.play .stamp::after,.ld-ema::after{display:none}
+  .ld-t i{animation:none;opacity:.7}
+}
+
+/* =========================================================
+   2026.12 リニューアル：ブースのポスター（森の参道・狛犬）とおみくじに合わせた配色と動き
+   ・配色：森の緑 × おみくじのマゼンタ × 金
+   ・すりガラス（Liquid Glass風）のボタン、ばね（スプリング）の動き、押した手ごたえ
+   ========================================================= */
+:root{--mag:#A8157F;--mag-d:#6F0C53;--gold:#E7C77A;
+  --mincho:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --spring2:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1)}
+/* 背景は従来の正月（紅・金の雲・青海波）のまま */
+body.compact .hero{height:132px}
+#vPost h1{font-size:19px;padding:6px 0 5px}
+body.compact:has(#vPost:not([hidden])) .hero{height:84px}
+.hero{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+#hono .hhero{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+.shime{margin-top:-34px;position:relative;z-index:2}
+/* 見出し：和紙の帯 → すりガラスの帯 */
+h1{font-family:var(--mincho);font-weight:800;color:#fff;letter-spacing:.14em;font-size:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border:0;border-top:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(231,199,122,.7);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 8px 24px rgba(0,0,0,.25);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.sub{color:#fdeedf}
+.sub b{color:var(--gold)}
+/* すりガラスのボタン・タブ */
+.view,.tab,.sbtn,.more,.btn.g,.chip{background:rgba(255,255,255,.1)!important;color:#F3F7F2!important;border:1px solid rgba(255,255,255,.28)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.18)}
+.view.on,.tab.on{background:var(--gold)!important;color:var(--wine-d)!important;border-color:var(--gold)!important;border-color:#fff!important;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sbtn{color:#fdeedf!important}
+.btn.p,.fab{background:linear-gradient(180deg,#F6E2A4,var(--gold) 55%,#C9A24E)!important;color:var(--wine-d)!important;border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(80,10,0,.4)}
+.btn.p:disabled{opacity:.45;filter:saturate(.5)}
+.promo{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.promo .p2{font-family:var(--mincho);font-weight:800;color:var(--wine)}
+#toast{background:rgba(60,10,10,.72);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.2)}
+.lk .h{color:inherit}
+textarea{border:1px solid rgba(255,255,255,.4);border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.2);transition:box-shadow .25s,border-color .25s}
+textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(231,199,122,.4),0 8px 22px rgba(0,0,0,.2)}
+.sform .sin{border:1px solid rgba(255,255,255,.5);border-radius:14px}
+
+
+/* 押した手ごたえ：少し沈んで、ばねのように戻る */
+button,.btn,.promo,.view,.tab{transition:transform .45s var(--spring),background-color .25s,color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+@supports (transition-timing-function:linear(0,1)){button,.btn,.promo,.view,.tab{transition-timing-function:var(--spring2)}}
+button:active,.btn:active,.promo:active{transform:scale(.96);transition-duration:.08s}
+
+/* 一覧の絵馬：下から順にふわっと（スクロールで見えたとき） */
+.ema{animation:none}
+.ema.rv{opacity:0;transform:translateY(18px) scale(.98)}
+.ema.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .7s var(--spring)}
+
+/* ===== おみくじ（実物と同じ縦長・縦書きの紙） ===== */
+.kuji{position:relative;width:min(54vw,214px);margin:12px auto 0;background:#fff;color:var(--mag);border-radius:3px;padding:16px 16px 18px;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);font-family:var(--mincho);transform-origin:50% 0;text-align:left}
+.kuji:before{content:"";position:absolute;inset:6px;border:2px solid var(--mag);pointer-events:none}
+.kuji:after{content:"";position:absolute;inset:10px;border:1px solid var(--mag);pointer-events:none}
+.kuji .xc{position:absolute;width:14px;height:14px;font:800 9px/14px var(--sans);color:#fff;background:var(--mag);text-align:center;z-index:1;font-style:normal}
+.kuji .xc.a{left:0;top:0}.kuji .xc.b{right:0;top:0}.kuji .xc.c{left:0;bottom:0}.kuji .xc.d{right:0;bottom:0}
+.kuji .no,.kuji .x{display:none}
+.kuji .kh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin:4px 4px 0;padding:0 2px 8px;border-bottom:1px solid rgba(168,21,127,.35)}
+.kuji .kh .sha{font:900 10px/1.15 var(--sans)}
+.kuji .kh .ban{order:3;flex-basis:100%;text-align:center;font-weight:800;font-size:21px;letter-spacing:.24em}
+.kuji .kh .cat{font:900 10.5px var(--sans);color:#fff;background:var(--mag);padding:2px 8px;border-radius:999px;letter-spacing:.06em;white-space:nowrap}
+/* 本文は縦書き（右から左へ）。運勢は左下に大きく */
+.kuji .kb{position:relative;width:calc(100% - 8px);box-sizing:border-box;height:clamp(250px,calc(100vh - 290px),430px);height:clamp(250px,calc(100svh - 290px),430px);margin:12px 4px 0;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;text-orientation:mixed}
+.kuji .main{margin:0;font-weight:800;line-height:1.5;letter-spacing:.03em;color:var(--mag)}
+.kuji .odai{margin:0;border:0;padding:0;font-weight:600;line-height:1.6;letter-spacing:.02em;color:var(--mag)}
+.kuji .ln{display:block;white-space:nowrap}
+.kuji .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
+.kuji .luck{position:absolute;left:0;bottom:0;font-weight:800;font-size:40px;line-height:1;letter-spacing:.02em;color:var(--mag);white-space:nowrap}
+.kuji .sg{writing-mode:horizontal-tb;font-size:15px;line-height:1.7}
+/* 開いたときの動き：紙がひらき、文字が順に出て、最後に運勢がポンと出る */
+.kuji.open{animation:kOpen .8s var(--spring) both}
+.kuji.open .main{animation:kFade .5s .25s both}
+.kuji.open .odai{animation:kFade .5s .4s both}
+.kuji.open .luck{animation:kLuck .7s .62s var(--spring) both}
+@supports (animation-timing-function:linear(0,1)){.kuji.open,.kuji.open .luck{animation-timing-function:var(--spring2)}}
+@keyframes kOpen{0%{opacity:0;transform:perspective(900px) rotateX(-38deg) translateY(-10px) scaleY(.7)}100%{opacity:1;transform:none}}
+@keyframes kFade{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:none}}
+@keyframes kLuck{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}100%{opacity:1;transform:none}}
+
+/* お題を選ぶ：おみくじの帯のようなカード */
+.pick{gap:12px}
+.pick button{position:relative;background:#fff;color:var(--mag);border:0;border-radius:4px;border-left:0;padding:14px 70px 14px 16px;font:600 14.5px/1.65 var(--mincho);
+  box-shadow:inset 0 0 0 1.5px var(--mag),inset 0 0 0 4px #fff,inset 0 0 0 5px var(--mag),0 8px 20px rgba(0,0,0,.25)}
+.pick button small{color:var(--mag-d);font:900 11px var(--sans);letter-spacing:.1em;margin-bottom:4px}
+.pick button .pl{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:800 21px/1 var(--mincho);writing-mode:vertical-rl;white-space:nowrap;color:var(--mag)}
+
+/* 奉納完了：運勢の表示 */
+#luck{margin:6px auto 10px;text-align:center;color:#fff}
+#luck .l1{font-size:13px;letter-spacing:.12em;color:#fdeedf}
+#luck .l2{display:inline-block;margin-top:6px;font:800 46px/1.1 var(--mincho);letter-spacing:.12em;color:#fff;
+  background:linear-gradient(180deg,#FFF6D8,#E9CB7B 50%,#C99A3E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(233,203,123,.45))}
+.done.play #luck{animation:kLuck .8s .75s var(--spring) both}
+@supports (animation-timing-function:linear(0,1)){.done.play #luck{animation-timing-function:var(--spring2)}}
+
+/* 画面の切り替え（対応ブラウザのみ）：ふわっと入れ替わる */
+::view-transition-old(root){animation:vtOut .18s ease both}
+::view-transition-new(root){animation:vtIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtOut{to{opacity:0;transform:scale(.985)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+
+/* Androidで画面が右にずれる対策：画面からはみ出す要素（ヘッダーの雲・検索欄）をなくし、横にはスクロールしないようにする */
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
+header{overflow:hidden}
+.sform .sin{min-width:0}
+.sform input{width:100%}
+#toast{max-width:calc(100vw - 32px)}
+
+/* ===== 自分の奉納の取り消し ===== */
+.ema .del{border:1px solid rgba(110,30,20,.35);background:rgba(255,255,255,.65);color:#7a3a2a;border-radius:999px;font:900 2.6cqw var(--sans);padding:.6cqw 2.4cqw;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.delone{display:block;margin:10px auto 0;border:0;background:none;color:#fdeedf;font:700 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+.sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet .sh-bg{position:absolute;inset:0;background:rgba(20,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
+.sheet .sh-box{position:relative;width:min(100%,520px);background:rgba(255,250,244,.96);color:var(--ink);border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 30px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .45s var(--spring)}
+@supports (transition-timing-function:linear(0,1)){.sheet .sh-box{transition-timing-function:var(--spring2)}}
+.sheet.on .sh-bg{opacity:1}.sheet.on .sh-box{transform:none}
+.sheet .sh-t{font:900 17px var(--sans);text-align:center;color:var(--wine-d)}
+.sheet .sh-q{margin:12px 0 6px;padding:10px 12px;border-radius:12px;background:#f3e7d6;font:600 15px/1.6 var(--brush);color:var(--ink)}
+.sheet .sh-n{font-size:12.5px;line-height:1.7;color:#6b4a3a;margin:8px 2px 4px}
+.sheet .btn{margin-top:10px}
+.sheet .btn.g{color:var(--wine-d)!important;border-color:rgba(110,30,20,.3)!important;background:transparent!important;box-shadow:none}
+.sheet .btn.danger{background:#8E1E12;color:#fff;border:0}
+@media (prefers-reduced-motion:reduce){
+  .kuji.open,.kuji.open *,.done.play #luck,.ema.rv{animation:none!important;opacity:1!important;transform:none!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+</style>
+</head>
+<body>
+<div id="bgl" aria-hidden="true"></div>
+<div id="clouds" aria-hidden="true"><img class="c1" src="cloud2.webp" alt=""><img class="c2" src="cloud1.webp" alt=""><img class="c3" src="cloud3.webp" alt=""><img class="c4" src="cloud2.webp" alt=""></div>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <header id="home"><img class="hero" src="hero.jpg?v=1222" width="900" height="1008" alt="RKKCS X神社　あの日落としたXを、もう一度、この手に。"><img class="hc l" src="cloud1.webp" alt=""><img class="hc r" src="cloud3.webp" alt=""></header>
+
+  <!-- 一覧 -->
+  <section id="vList">
+    <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
+    <h1>みんなの探したX</h1>
+    <div class="sub" id="sub">気になるXに♡を。<br>「このお題で奉納」から、あなたのXも奉納できます。</div>
+    <div class="views"><button class="view on" data-v="new">新しい順</button><button class="view" data-v="like">♥ いいね順</button><button class="view" data-go="mine">あなたの奉納</button><button class="sbtn" data-go="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>キーワードでXをさがす（例：決裁、会議）</span></button></div>
+    <div class="promoTop"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="list" id="list"><div class="ld"><div class="ld-ema"></div><div class="ld-ema"></div><div class="ld-t"><i>X</i><i>X</i><i>X</i><span>絵馬を集めています</span></div></div></div>
+    <button class="more" id="more" hidden>もっと見る</button>
+    <div class="promoBot"></div>
+    <div class="note">♡は1つの投稿に1回、1分間に5件まで押せます。押し間違えたら、もう一度押すと取り消せます。<br>新しい奉納といいねは、1〜2分ほどで反映されます。</div>
+  </section>
+
+  <!-- あなたの奉納 -->
+  <section id="vMine" hidden>
+    <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
+    <h1>あなたの奉納</h1>
+    <div class="sub" id="mineSub"></div>
+    <div class="list" id="mineList"></div>
+    <div class="note">この端末のブラウザに記録しています。別のスマホやブラウザで奉納したXは表示されません。<br>新しい奉納と♡は、1〜2分ほどで反映されます。</div>
+    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+  </section>
+
+  <!-- さがす -->
+  <section id="vSearch" hidden>
+    <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
+    <h1>Xをさがす</h1>
+    <div class="sub">キーワードでこれまでの奉納を探せます。</div>
+    <form class="sform" id="sForm" role="search"><label class="sin"><svg width="18" height="18" viewBox="0 0 24 24" style="color:#b08a60" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="sQ" type="search" maxlength="40" placeholder="例：決裁　会議" enterkeyhint="search" autocomplete="off" aria-label="キーワード"></label><button type="submit">さがす</button></form>
+    <div class="chips" id="sChips"></div>
+    <div class="sinfo" id="sInfo"></div>
+    <div class="list" id="sList"></div>
+    <button class="more" id="sMore" hidden>もっと見る</button>
+    <div class="note">一覧に出ていない古い奉納も含めて、表示中のすべての奉納からさがします。<br>スペースで区切ると、すべての言葉を含むXをさがします。</div>
+    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+  </section>
+
+  <!-- お題を選ぶ -->
+  <section id="vPick" hidden>
+    <h1>お題を選ぶ</h1>
+    <div class="sub">こたえたいお題を選んでください</div>
+    <div class="pick" id="pick"></div>
+    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+  </section>
+
+  <!-- 投稿 -->
+  <section id="vPost" hidden>
+    <h1>あなたのXを奉納</h1>
+    <div class="kuji" id="kuji"></div>
+    <label class="lb" for="txt">あなたの探したX（5〜<span id="max">60</span>字）</label>
+    <textarea id="txt" maxlength="200" placeholder=""></textarea>
+    <div class="cnt" id="cnt">0 / 60</div>
+    <button class="btn p" id="send">奉納する</button>
+    <div class="err" id="err"></div>
+    <div class="note">お名前・メールアドレス・電話番号など、個人が特定できる内容は書かないでください。<br>不適切な内容は表示されないことがあります。</div>
+    <button class="btn g" id="backList" data-go="pick" hidden>お題一覧に戻る</button>
+  </section>
+
+  <!-- 奉納完了 -->
+  <section id="vDone" hidden>
+    <div class="done">
+      <div class="stamp">奉納</div>
+      <div id="luck" hidden></div>
+      <p>奉納ありがとうございました。<br>あなたのXは、まもなくRKKCSブースのモニターに<br>絵馬として並びます。</p>
+      <div class="list" id="mineCard" style="margin-top:16px;text-align:left"></div>
+      <div id="delWrap"></div>
+      <a class="btn p" id="toList" href="#">みんなの探したXを見る</a>
+      <button class="btn g" data-go="mine">あなたの奉納を見る</button>
+    </div>
+  </section>
+
+  <footer>
+    デッカイギ2027「RKKCS X神社」<br>
+    <a href="https://www.rkkcs.co.jp/" target="_blank" rel="noopener">株式会社RKKCS</a>
+  </footer>
+</div>
+
+
+<script>
+const DATA_URL = 'data.json';
+const MAX = 60;
+const XS = ['すべて', '制度', '組織', '業務', '風土', '文化'];   // すごろくのお題は終了（2026/12/17）
+const PAGE = 30;
+const SITE = location.origin + location.pathname;
+const LIKE_WAIT = 1500;   // ♡を押し終わってから送るまでの待ち時間（ミリ秒）。連打・取り消しはまとめて1回だけ送る
+let LOADED = false, D = { conf: null, master: [], items: [] }, cur = 'すべて', sort = 'new', shown = PAGE, postNo = null, postFromList = false;
+
+/* ---- 端末に保存（いいね・自分の奉納） ---- */
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+// いいねの状態：id -> { v:押している(1)/いない(0), s:最後に送った状態, r:サーバーに反映済みの状態, b:送ったときのサーバーの数 }
+let LIKED = store.get('xj3_like2', {});
+// この端末の目印（ランダムな文字列。個人を特定する情報ではありません）。同じ端末からの♡の二重カウントを防ぐ
+let DEV = store.get('xj3_dev', '');
+if (!/^[a-z0-9]{20}$/.test(DEV)) { const a = new Uint8Array(10); crypto.getRandomValues(a); DEV = Array.from(a, b => b.toString(36).padStart(2, '0').slice(-2)).join(''); store.set('xj3_dev', DEV); }
+// この端末で奉納したX（消さずに残す。最大100件）：[{no,text,ts}]
+let MYPOSTS = store.get('xj3_myposts', null);
+if (!MYPOSTS) { MYPOSTS = store.get('xj3_mine', []); store.set('xj3_myposts', MYPOSTS); }
+
+const $ = id => document.getElementById(id);
+const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 読み込み中の表示（うっすら光る絵馬と、順番に灯る3つのX）
+function loadingHTML(msg, n) {
+  return '<div class="ld">' + '<div class="ld-ema"></div>'.repeat(n == null ? 2 : n) + '<div class="ld-t"><i>X</i><i>X</i><i>X</i><span>' + esc(msg) + '</span></div></div>';
+}
+function toast(msg) {
+  let t = $('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('show'), 3200);
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = ts => { const d = new Date(Number(ts) || ts); return isNaN(d) ? '' : (d.getMonth()+1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + ('0'+d.getMinutes()).slice(-2); };
+// おみくじの運勢（お題の末尾「…を投稿すると…大大吉」から取り出す）
+const LUCK_RE = /(大大吉|特大吉|大吉|中吉|小吉|末吉|吉)\s*$/;
+function luckOf(o) { const m = String(o || '').match(LUCK_RE); return m ? m[1] : ''; }
+function subOf(o) { return String(o || '').replace(LUCK_RE, '').trim(); }
+// 絵馬に載せる短いお題（「〇〇」を投稿すると…大吉 → 「〇〇」）。お題マスタの最新の文言を優先
+function qOf(it) { const ms = (D && D.master || []).find(x => x.no === String(it.no)); const o = (ms && ms.odai) || it.odai || '';
+  const t = subOf(o).replace(/を投稿すると[…\.]*$/, ''); const k = t.split('。').filter(Boolean); return k.length ? k[k.length - 1] : t; }
+const kan = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
+
+/* ---- Googleフォームへ裏で送信（結果は返ってこないので、送れた前提で進める） ---- */
+function sendForm(url, fields) {
+  const body = new URLSearchParams(fields);
+  return fetch(url, { method: 'POST', mode: 'no-cors', body: body, keepalive: true });
+}
+
+/* ---- 画面切り替え（ブラウザの「戻る」に対応） ---- */
+let SHOWN = '';
+function show(v) {
+  const go = () => show0(v);
+  if (SHOWN && SHOWN !== v && document.startViewTransition && !REDUCE && !document.getElementById('hono')) { try { document.startViewTransition(go); } catch (e) { go(); } }
+  else go();
+  SHOWN = v;
+}
+function show0(v) {
+  ['vList', 'vPick', 'vPost', 'vDone', 'vMine', 'vSearch'].forEach(id => $(id).hidden = (id !== v));
+  document.body.classList.toggle('compact', v !== 'vList');
+  // 画面を切り替えた「あと」にスクロール位置を合わせる（切り替えアニメーション中は画面がまだ入れ替わっていないため）
+  const y = SCROLL_Y; window.scrollTo(0, y);
+  requestAnimationFrame(() => { fitEma(); reveal(); if (y && Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y); });
+}
+let SCROLL_Y = 0;
+// 画面の状態を URL と履歴に記録する。push=true なら「戻る」で前の画面に戻れる
+function nav(state, push) {
+  const url = state.v === 'post' ? '?no=' + state.no + (state.fl ? '&from=list' : '')
+            : state.v === 'pick' ? '?pick' : state.v === 'mine' ? '?mine' : state.v === 'search' ? '?search' : state.v === 'done' ? '?done' : SITE;
+  // 今の画面のスクロール位置を覚えておく（戻ったときに元の位置へ）
+  const curState = Object.assign({}, history.state || {}, { y: window.scrollY });
+  history.replaceState(curState, '', location.href);
+  // 「戻る」ボタン用に、ひとつ前の画面を覚えておく
+  if (push) state = Object.assign({}, state, { prev: (history.state && history.state.v) || stateFromUrl().v });
+  if (push) history.pushState(state, '', url); else history.replaceState(state, '', url);
+  render_(state, 0);
+}
+function render_(st, y) {
+  st = st || { v: 'list' };
+  SCROLL_Y = y || 0;
+  if (st.v === 'post' && st.no) { openPost(st.no, !!st.fl); }
+  else if (st.v === 'pick') { buildPick(); show('vPick'); }
+  else if (st.v === 'mine') { renderMine(); show('vMine'); }
+  else if (st.v === 'search') { show('vSearch'); openSearch(); }
+  else if (st.v === 'done') { show('vDone'); playStamp(); }
+  else { show('vList'); render(); }
+  window.scrollTo(0, y || 0);
+  SCROLL_Y_RESET();
+}
+function SCROLL_Y_RESET() { const y = SCROLL_Y; setTimeout(() => { if (SCROLL_Y === y) SCROLL_Y = 0; }, 800); }
+window.addEventListener('popstate', e => { const st = e.state || stateFromUrl(); render_(st, st.y || 0); });
+function stateFromUrl() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('no')) return { v: 'post', no: q.get('no'), fl: q.get('from') === 'list' };
+  if (q.has('pick')) return { v: 'pick' };
+  if (q.has('mine')) return { v: 'mine' };
+  if (q.has('search')) return { v: 'search' };
+  if (q.has('done') && $('mineCard').innerHTML) return { v: 'done' };
+  return { v: 'list' };
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  e.preventDefault();
+  const g = b.dataset.go;
+  // 一覧から来たときは履歴を戻る（スクロール位置も戻る）。奉納完了の画面などから来たときは一覧を開く
+  if (g === 'back') { if ((history.state || {}).prev === 'list') history.back(); else nav({ v: 'list' }, true); return; }
+  nav({ v: g === 'pick' || g === 'mine' || g === 'search' ? g : 'list' }, true);
+});
+$('home').onclick = () => { if (!$('vPost').hidden && !postFromList) return; nav({ v: 'list' }, true); };
+$('toList').onclick = e => { e.preventDefault(); nav({ v: 'list' }, true); };
+
+/* ---- いいね ---- */
+// 一覧（data.json）と検索用（all.json）のどちらからでも投稿を探す
+const SEEN = new Map();   // 自動更新で一覧データから外れた投稿も、画面に出ている間は♡を押せるように覚えておく
+function findItem(id) { return D.items.find(i => i.id === id) || (ARCH && ARCH.find(i => i.id === id)) || SEEN.get(id); }
+function likeCount(it) {
+  const s = LIKED[it.id], base = it.likes || 0;
+  if (!s) return base;
+  return Math.max(0, base + s.v - s.r);
+}
+function isLiked(id) { return !!(LIKED[id] && LIKED[id].v); }
+const likeTimers = {};
+// ♡は1分間に5件まで（共感できるものを選んで押してもらうため。同じ上限をApps Script側でもかけています）
+const LIKE_PER_MIN = 5;
+let LIKELOG = store.get('xj3_likelog', []);
+function toggleLike(id) {
+  const it = findItem(id); if (!it) return;
+  const s = LIKED[id] || (LIKED[id] = { v: 0, s: 0, r: 0, b: it.likes || 0 });
+  const now = Date.now();
+  LIKELOG = LIKELOG.filter(x => now - x.t < 60e3);
+  if (!s.v && !s.s) {                      // 新しく♡を押す
+    if (LIKELOG.length >= LIKE_PER_MIN) return false;
+    LIKELOG.push({ id: id, t: now });
+  } else if (s.v && !s.s) {                // まだ送っていない♡を取り消す → 1件分もどす
+    LIKELOG = LIKELOG.filter(x => x.id !== id);
+  }
+  store.set('xj3_likelog', LIKELOG);
+  s.v = s.v ? 0 : 1;                       // 画面はすぐ切り替える
+  store.set('xj3_like2', LIKED);
+  clearTimeout(likeTimers[id]);           // 押し直しが続く間は送らない
+  likeTimers[id] = setTimeout(() => flushLike(id), LIKE_WAIT);
+}
+function flushLike(id) {
+  clearTimeout(likeTimers[id]); delete likeTimers[id];
+  const s = LIKED[id]; if (!s || !D.conf) return;
+  if (s.v === s.s) return;                // 押して戻しただけなら何も送らない
+  const it = findItem(id);
+  const c = D.conf.like;
+  const f = { [c.id]: id, [c.delta]: s.v > s.s ? '1' : '-1' };
+  if (c.dev) f[c.dev] = DEV;
+  sendForm(c.url, f).catch(() => {});
+  s.b = it ? (it.likes || 0) : s.b; s.s = s.v;
+  store.set('xj3_like2', LIKED);
+}
+function flushAll() { Object.keys(likeTimers).forEach(flushLike); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAll(); });
+window.addEventListener('pagehide', flushAll);
+// サーバーの数が変わったら、送った分は反映済みとみなす
+function syncLiked() {
+  Object.keys(LIKED).forEach(id => {
+    const s = LIKED[id], it = findItem(id);
+    if (!it) return;
+    if (s.r !== s.s && (it.likes || 0) !== s.b) s.r = s.s;
+    if (!s.v && !s.s && !s.r) delete LIKED[id];
+  });
+  store.set('xj3_like2', LIKED);
+}
+
+/* ---- 一覧 ---- */
+function allItems() {
+  const ids = new Set(D.items.map(i => i.text + '|' + i.no));
+  const MINE = MYPOSTS.filter(m => !m.del && !ids.has(m.text + '|' + m.no) && Date.now() - m.ts < 3 * 3600e3);  // まだ反映されていない自分の奉納
+  const mine = MINE.map((m, i) => { const ms = D.master.find(x => x.no === String(m.no)) || {}; return { id: 'mine' + i, mine: true, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0 }; });
+  const DK = delSet();
+  return mine.concat(D.items.filter(i => !DK.has(i.text + '|' + i.no)));   // 取り消した自分の奉納は、反映を待たずに隠す
+}
+/* 絵馬の形は固定。文字があふれる場合だけ、文字を少しずつ小さくする */
+function fitEma(root) {
+  (root || document).querySelectorAll('.ema .a').forEach(el => {
+    el.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    while (el.scrollHeight > el.clientHeight + 1 && fs > 9 && n < 30) { fs -= 0.5; el.style.fontSize = fs + 'px'; n++; }
+  });
+}
+window.addEventListener('resize', () => fitEma());
+// 絵馬がスクロールで画面に入ったら、ふわっと出す（1度だけ）
+const RV = ('IntersectionObserver' in window && !REDUCE) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); RV.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;
+function reveal() {
+  if (!RV) return;
+  document.querySelectorAll('.list .ema:not(.rv)').forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = Math.min(i % 6, 5) * 40 + 'ms'; RV.observe(el); });
+}
+new MutationObserver(() => reveal()).observe(document.body, { childList: true, subtree: true });
+function lenCls(t) { const n = String(t || '').length; return n > 36 ? ' l2' : n > 20 ? ' l1' : ''; }
+const PROMO = '<button class="promo" data-go="pick"><span class="p2">ほかのお題でもXを奉納</span><span class="p3">お題を選ぶ ›</span></button>';
+function emaHTML(it, i) {
+  const sg = it.x === 'すごろく', lk = likeCount(it), on = isLiked(it.id);
+  const rk = sort === 'like' && i < 10 ? '<div class="rank' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</div>' : '';
+  return '<div class="ema' + (rk ? ' ranked' : '') + '">' + rk + '<div class="bd"><div class="hd">'
+    + '<span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(it.x) + 'のX') + '</span>'
+    + (it.mine ? '<span class="mine">反映待ち</span>' : '')
+    + '<div class="q">' + esc(qOf(it)) + '</div></div>'
+    + '<div class="a' + lenCls(it.text) + '">' + esc(it.text) + '</div>'
+    + '<div class="ft">' + (it.mine ? '<span class="t">' + fmt(it.ts) + '</span>' : '<button class="hn" data-no="' + esc(it.no) + '">このお題で奉納</button>')
+    + (it.mine ? '' : '<button class="lk' + (on ? ' on' : '') + '" data-id="' + esc(it.id) + '"><span class="h">' + (on ? '♥' : '♡') + '</span><span>' + lk + '</span></button>')
+    + '</div></div></div>';
+}
+function renderMine() {
+  const byKey = {};
+  D.items.forEach(i => { (byKey[i.text + '|' + i.no] = byKey[i.text + '|' + i.no] || []).push(i); });
+  const used = {};
+  const list = MYPOSTS.filter(m => !m.del).map(m => {
+    const k = m.text + '|' + m.no, arr = byKey[k] || [], n = used[k] || 0; used[k] = n + 1;
+    const hit = arr[n];
+    if (hit) return Object.assign({}, hit, { ts: m.ts, dk: !!m.key });
+    const ms = D.master.find(x => x.no === String(m.no)) || {};
+    return { id: 'p' + m.ts, mine: Date.now() - m.ts < 3 * 3600e3, gone: Date.now() - m.ts >= 3 * 3600e3, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0, dk: !!m.key };
+  });
+  const total = list.reduce((a, i) => a + (i.mine || i.gone ? 0 : likeCount(i)), 0);
+  $('mineSub').innerHTML = total ? 'もらった♥の合計 <b>' + total + '</b>' : '';
+  const box = $('mineList');
+  if (!list.length) { box.innerHTML = '<div class="empty">まだ奉納していません。<br>このスマホで奉納したXが、ここに並びます。</div>'; return; }
+  box.innerHTML = list.map(it => {
+    const sg = it.x === 'すごろく', pend = it.mine || it.gone;
+    return '<div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(it.x) + 'のX') + '</span>'
+      + (it.mine ? '<span class="mine">反映待ち</span>' : it.gone ? '<span class="mine">一覧には表示されていません</span>' : '')
+      + '<div class="q">' + esc(qOf(it)) + '</div></div>'
+      + '<div class="a' + lenCls(it.text) + '">' + esc(it.text) + '</div>'
+      + '<div class="ft"><span class="t">' + fmt(it.ts) + '</span>' + (it.dk ? '<button class="del" data-del="' + it.ts + '">取り消す</button>' : '') + (pend ? '' : '<span class="lkv">♥ ' + likeCount(it) + '</span>') + '</div></div></div>';
+  }).join('');
+  fitEma(box);
+}
+function render() {
+  document.querySelector('.promoTop').innerHTML = PROMO;
+  document.querySelector('.promoBot').innerHTML = PROMO;
+  const all = allItems();
+  $('tabs').innerHTML = XS.map(x => '<button class="tab' + (x === cur ? ' on' : '') + '" data-x="' + x + '">' + (x === 'すごろく' ? 'すごろくのマス' : x) + '</button>').join('');
+  let list = cur === 'すべて' ? all : all.filter(i => i.x === cur);
+  if (sort === 'like') list = list.filter(i => !i.mine && likeCount(i) > 0).sort((a, b) => likeCount(b) - likeCount(a) || b.ts - a.ts);
+  else list = list.slice().sort((a, b) => (b.mine - a.mine) || (b.ts - a.ts));
+  const box = $('list');
+  if (!LOADED) { box.innerHTML = '<div class="empty">読み込めませんでした。<br>電波の良いところで、もう一度開いてください。</div>'; $('more').hidden = true; return; }
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">' + (sort === 'like' ? 'まだ、いいねされたXはありません。<br>気になるXに♡を押してみてください。' : 'まだ奉納はありません。<br>最初のXを奉納しませんか？') + '</div>';
+    $('more').hidden = true; return;
+  }
+  const html = list.slice(0, shown).map(emaHTML);
+  box.innerHTML = html.join('');
+  fitEma(box);
+  $('more').hidden = list.length <= shown;
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { cur = b.dataset.x; shown = PAGE; render(); } });
+document.querySelectorAll('.view[data-v]').forEach(b => b.onclick = () => {
+  sort = b.dataset.v; shown = PAGE;
+  document.querySelectorAll('.view[data-v]').forEach(x => x.classList.toggle('on', x === b)); render();
+});
+$('more').onclick = () => { shown += PAGE; render(); };
+function onEmaClick(e) {
+  const h = e.target.closest('.hn'); if (h) { nav({ v: 'post', no: h.dataset.no, fl: true }, true); return; }
+  const b = e.target.closest('.lk'); if (!b || !D.conf) return;
+  const id = b.dataset.id;
+  if (toggleLike(id) === false) { toast('♡は1分間に5件までです。\n共感できるXを選んで押してください。'); return; }
+  // 押したボタンだけを書き換える（一覧を作り直さないので、連打しても表示がずれない）
+  const it = findItem(id), on = isLiked(id);
+  if (!it) return;
+  b.classList.toggle('on', on);
+  b.innerHTML = '<span class="h">' + (on ? '♥' : '♡') + '</span><span class="n">' + likeCount(it) + '</span>';
+  // やわらかなタッチ：押すとふわっと膨らむ（取り消しは小さく戻るだけ）
+  b.classList.remove('pop', 'unpop'); void b.offsetWidth;
+  b.classList.add(on ? 'pop' : 'unpop');
+  clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('pop', 'unpop'), 650);
+  if (on && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+}
+$('list').addEventListener('click', onEmaClick);
+$('sList').addEventListener('click', onEmaClick);
+
+/* ---- さがす（表示中のすべての奉納から。検索用データは開いたときだけ読み込む） ---- */
+let ARCH = null, archAt = 0, sHits = [], sShown = PAGE, sLast = '';
+const CHIPS = ['決裁', '会議', 'ハンコ', '前例', '調整', '紙', '引き継ぎ', '手入力'];
+// 全角・半角、カタカナ・ひらがな、大文字・小文字の違いをそろえる
+const fold = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
+async function loadArch() {
+  if (ARCH && Date.now() - archAt < 60e3) return;
+  try {
+    const r = await fetch('all.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+    const d = await r.json();
+    const ms = {}; D.master.forEach(m => ms[m.no] = m);
+    ARCH = (d.items || []).map(a => { const m = ms[String(a[1])] || {}; return { id: a[0], no: String(a[1]), x: m.x || '', odai: m.odai || '', text: a[2], ts: a[3], likes: a[4] || 0, k: fold(a[2]) }; }).filter(a => !delSet().has(a.text + '|' + a.no));
+    archAt = Date.now();
+  } catch (e) {
+    if (!ARCH) ARCH = D.items.map(i => Object.assign({ k: fold(i.text) }, i));   // 読めないときは一覧の分だけでさがす
+  }
+}
+async function openSearch() {
+  $('sChips').innerHTML = CHIPS.map(c => '<button type="button" class="chip" data-q="' + esc(c) + '">' + esc(c) + '</button>').join('');
+  if (!sLast) { $('sInfo').textContent = ''; $('sList').innerHTML = ''; $('sMore').hidden = true; }
+  if (!ARCH) { $('sList').innerHTML = loadingHTML('これまでの奉納を探しています', 0); $('sMore').hidden = true; }
+  await loadArch();
+  if (!sLast) $('sList').innerHTML = '';
+  if (sLast) doSearch(sLast, true);
+}
+function doSearch(q, keep) {
+  q = String(q || '').trim().slice(0, 40); sLast = q; $('sQ').value = q;
+  const terms = q.normalize('NFKC').split(/\s+/).map(fold).filter(Boolean);
+  if (!terms.length) { $('sInfo').textContent = ''; $('sList').innerHTML = ''; $('sMore').hidden = true; return; }
+  sHits = (ARCH || []).filter(it => terms.every(t => it.k.indexOf(t) >= 0)).sort((a, b) => b.ts - a.ts);
+  if (!keep) sShown = PAGE;
+  $('sInfo').textContent = sHits.length ? '「' + q + '」を含むX：' + sHits.length + '件' : '「' + q + '」を含むXは、まだありません';
+  renderSearch();
+}
+function renderSearch() {
+  const box = $('sList');
+  box.innerHTML = sHits.length ? sHits.slice(0, sShown).map(it => emaHTML(it, 999)).join('') : '<div class="empty">ほかの言葉でもさがしてみてください。<br>見つからなければ、あなたが最初の奉納者に。</div>';
+  fitEma(box);
+  $('sMore').hidden = sHits.length <= sShown;
+}
+$('sForm').addEventListener('submit', async e => { e.preventDefault(); $('sQ').blur(); await loadArch(); doSearch($('sQ').value); });
+$('sChips').addEventListener('click', async e => { const c = e.target.closest('.chip'); if (!c) return; await loadArch(); doSearch(c.dataset.q); });
+$('sMore').onclick = () => { sShown += PAGE; renderSearch(); };
+
+/* ---- お題を選ぶ・投稿 ---- */
+function buildPick() {
+  $('pick').innerHTML = D.master.map(m => {
+    const sg = m.x === 'すごろく';
+    return '<button data-no="' + esc(m.no) + '"><small>' + (sg ? 'X探しすごろく　ゴール' : '第' + kan[Number(m.no)] + '番　' + esc(m.x) + 'のX') + '</small>' + esc(subOf(m.odai)) + (luckOf(m.odai) ? '<span class="pl">' + luckOf(m.odai) + '</span>' : '') + '</button>';
+  }).join('') || loadingHTML('お題を用意しています');
+}
+$('pick').addEventListener('click', e => { const b = e.target.closest('button[data-no]'); if (b) nav({ v: 'post', no: b.dataset.no, fl: true }, true); });
+
+function openPost(no, fromList) {
+  const m = D.master.find(x => x.no === String(Number(no)));
+  if (!m && !LOADED) {   // QRから開いたが、まだ読み込めていない：画面はそのままで、読めたらおみくじを出す
+    postNo = String(Number(no)); postFromList = !!fromList; $('backList').hidden = !fromList;
+    $('kuji').innerHTML = '<div style="writing-mode:horizontal-tb;padding:48px 0;font:700 14px/1.8 var(--sans);text-align:center">読み込めませんでした。<br>電波の良いところで、<br>もう一度開いてください。</div>';
+    show('vPost'); count(); return;
+  }
+  if (!m) { nav({ v: 'list' }, false); return; }
+  postNo = m.no; postFromList = !!fromList;
+  $('backList').hidden = !fromList;   // QRから来た人は、ほかのお題・一覧へは移動できない
+  const sg = m.x === 'すごろく';
+  const lk = luckOf(m.odai);
+  const tate = t => esc(t).replace(/[0-9０-９]{1,2}/g, d => '<span class="tcy">' + d + '</span>');   // 縦書きで数字を縦向きに
+  const cols = t => lnHTML(kujiLines(t));
+  $('kuji').innerHTML = sg ? '<div class="kh"><span class="ban">X探しすごろく</span></div><div class="sg">' + esc(m.odai) + '</div>'
+    : '<i class="xc a">X</i><i class="xc b">X</i><i class="xc c">X</i><i class="xc d">X</i>'
+    + '<div class="kh"><span class="sha">RKKCS<br>X神社</span><span class="ban">第' + kan[Number(m.no)] + '番</span><span class="cat">' + esc(m.x) + 'のX</span></div>'
+    + '<div class="kb">' + (m.main ? '<div class="main" data-t="' + esc(m.main) + '">' + cols(m.main) + '</div>' : '')
+    + '<div class="odai" data-t="' + esc(subOf(m.odai)) + '">' + cols(subOf(m.odai)) + '</div>' + (lk ? '<div class="luck">' + lk + '</div>' : '') + '</div>';
+  requestAnimationFrame(() => fitKuji());   // 画面を表示してから大きさを測る
+  const kj = $('kuji'); kj.classList.remove('open'); void kj.offsetWidth; kj.classList.add('open');
+  if (lk && !REDUCE && navigator.vibrate) setTimeout(() => { try { navigator.vibrate(10); } catch (e) {} }, 700);
+  $('txt').placeholder = sg ? '例：決裁のハンコが7個必要。1回休み／会議が一つ減った。2マス進む' : 'あなたの探したXを、ひとことで';
+  if ($('txt').dataset.no !== m.no) { $('txt').value = ''; $('txt').dataset.no = m.no; }
+  count(); $('err').textContent = '';
+  show('vPost');
+}
+// ---- おみくじの改行 ----
+// 印刷したおみくじと同じ位置で改行する。お題マスタの文言が変わって一致しないときは、句読点などの区切りで自動で改行する
+const KUJI_LINES = {
+  '企画書が旅に出たまま、季節がひとつ過ぎました。': ['企画書が旅に出たまま、', '季節がひとつ過ぎました。'],
+  '企画の熱量を冷ました「長すぎる決裁ルート」を投稿すると…': ['企画の熱量を冷ました', '「長すぎる決裁ルート」を投稿すると…'],
+  '根拠法令を探して、今日も資料の海で遭難中。': ['根拠法令を探して、', '今日も資料の海で遭難中。'],
+  'このままだと遭難が続き大凶。一番探すのに苦労した根拠を投稿すると…': ['このままだと遭難が続き大凶。', '一番探すのに苦労した根拠を', '投稿すると…'],
+  '業務で最も手強いのは、庁内の「お隣さん」との交渉です。': ['業務で最も手強いのは、', '庁内の「お隣さん」との交渉です。'],
+  '去年一番しんどかった「調整」を投稿すると…': ['去年一番しんどかった', '「調整」を投稿すると…'],
+  'データを一から集めていたら…隣の課がとっくに持っていた。': ['データを一から集めていたら…', '隣の課がとっくに持っていた。'],
+  '共有されない「庁内のお宝データ」を投稿すると…': ['共有されない', '「庁内のお宝データ」を投稿すると…'],
+  '同じ内容を、3つのシステムに手入力。': ['同じ内容を、', '3つのシステムに手入力。'],
+  'このままでは凶。一番ムダだと思う「作業」を投稿すると…': ['このままでは凶。', '一番ムダだと思う', '「作業」を投稿すると…'],
+  'なぜこの順番なのか…答えは3代前の担当者の頭の中。': ['なぜこの順番なのか…', '答えは3代前の担当者の頭の中。'],
+  '解読だけで一日が終わる。前任者から引き継いだ「謎の手順」を投稿すると…': ['解読だけで一日が終わる。', '前任者から引き継いだ', '「謎の手順」を投稿すると…'],
+  '「ではこの案については今後検討します」実際のところ、「やりません」': ['「ではこの案については', '今後検討します」', '実際のところ、「やりません」'],
+  '「検討」によって企画が頓挫した内容を投稿すると…': ['「検討」によって企画が頓挫した', '内容を投稿すると…'],
+  '「アイデアは良いけど、前例がないからなあ」でボツに。': ['「アイデアは良いけど、', '前例がないからなあ」でボツに。'],
+  '悪魔の言葉「前例がない」で止まったアイデアを投稿すると…': ['悪魔の言葉「前例がない」で', '止まったアイデアを', '投稿すると…'],
+  '変えたいルールは山ほど。変えられたルールはゼロ。': ['変えたいルールは山ほど。', '変えられたルールはゼロ。'],
+  '一つだけ変えられるなら、変えたい「ルール」を投稿すると…': ['一つだけ変えられるなら、', '変えたい「ルール」を投稿すると…'],
+  '会議を開くための事前説明、のための根回し会議…': ['会議を開くための事前説明、', 'のための根回し会議…'],
+  '会議を開くための事前説明のための根回し会議…': ['会議を開くための事前説明', 'のための根回し会議…'],
+  '会議続きで凶。一つ減らすなら「どの会議」かを投稿すると…': ['会議続きで凶。一つ減らすなら', '「どの会議」かを投稿すると…']
+};
+function lnHTML(lines) { return lines.map(l => '<span class="ln">' + esc(l).replace(/[0-9０-９]{1,2}/g, d => '<span class="tcy">' + d + '</span>') + '</span>').join(''); }
+// 1行が長すぎて小さな字になってしまうとき（画面の低いスマホ）は、日本語の切れ目でさらに分ける
+function splitLine(s, L) {
+  if (s.length <= L) return [s];
+  const cand = [];
+  for (let i = 2; i < s.length - 1; i++) {
+    const a = s[i - 1], b = s[i];
+    let w = 0;
+    if ('、。…！？'.includes(a)) w = 3; else if (a === '」') w = 2.5; else if (b === '「') w = 2.5;
+    else if (s.startsWith('を投稿', i)) w = 2; else if ('をにでがはともの'.includes(a) && !'をにでがはともの'.includes(b)) w = 1;
+    if (w) cand.push({ i, w });
+  }
+  const ok = cand.filter(c => c.i <= L && s.length - c.i <= L);
+  const pick = (ok.length ? ok : cand.filter(c => c.i <= L)).sort((x, y) => (y.w - Math.abs(y.i - s.length / 2) / s.length * 4) - (x.w - Math.abs(x.i - s.length / 2) / s.length * 4))[0];
+  const i = pick ? pick.i : L;
+  return [s.slice(0, i)].concat(splitLine(s.slice(i), L));
+}
+function kujiLines(t) {
+  t = String(t || '').trim(); if (KUJI_LINES[t]) return KUJI_LINES[t];
+  // 自動：「、」「。」「…」「」」「を投稿すると」の前後など、日本語として切れのよいところで区切る
+  const parts = []; t.replace(/(を投稿すると…?)$/, '|$1').split(/([、。…」！？]+|\|)/).forEach(x => { if (!x) return; if (x === '|') parts.push(''); else if (/^[、。…」！？]+$/.test(x) && parts.length) parts[parts.length - 1] += x; else parts.push(x); });   // 古いiPhoneでも動く書き方
+  const target = Math.max(8, Math.ceil(t.length / Math.max(2, Math.ceil(t.length / 15))));
+  const out = []; let cur = '';
+  parts.forEach(x => { if (cur && (cur + x).length > target + 2) { out.push(cur); cur = x; } else cur += x; });
+  if (cur) out.push(cur);
+  return out;
+}
+// ---- おみくじの文字を、紙いっぱいの大きさにする ----
+// 一番長い行が紙の高さにちょうど収まる大きさにして、余白を減らす。横幅が足りなければ全体を縮める
+function fitKuji() {
+  const kb = document.querySelector('#kuji .kb'); if (!kb) return;
+  const mn = kb.querySelector('.main'), od = kb.querySelector('.odai'), lk = kb.querySelector('.luck');
+  const H = kb.clientHeight, W = kb.clientWidth; if (!H || !W || !od) return;
+  const lns = el => el ? [...el.querySelectorAll('.ln')] : [];
+  const chars = l => l.textContent.replace(/[0-9０-９]{1,2}/g, '0').length;
+  const maxLen = el => Math.max(1, ...lns(el).map(chars));
+  if (lk) lk.style.fontSize = Math.max(28, Math.min(40, H * .1)).toFixed(0) + 'px';   // 運勢の字も紙の高さに合わせる
+  const lkH = lk ? lk.offsetHeight + 10 : 0;
+  od.style.height = (H - lkH) + 'px';                  // お題は、運勢の上まで
+  const reflow = (el, minFs, avail) => {                // 字が小さくなりすぎる行は、切れ目でさらに分ける
+    if (!el) return; const base = kujiLines(el.dataset.t || '');
+    const L = Math.max(6, Math.floor(avail / (minFs * 1.03)));
+    el.innerHTML = lnHTML([].concat(...base.map(s => splitLine(s, L))));
+  };
+  reflow(mn, 17, H); reflow(od, 11.5, H - lkH);
+  let mf = Math.min(30, H / (maxLen(mn) * 1.03 + .3));
+  let sf = Math.min(18, (H - lkH) / (maxLen(od) * 1.02 + .3), Math.max(mf * .72, 12));
+  const width = () => lns(mn).length * mf * 1.5 + lns(od).length * sf * 1.6;
+  for (let i = 0; i < 40 && width() > W - 6; i++) { mf *= .97; sf *= .97; }
+  if (mn) mn.style.fontSize = mf.toFixed(1) + 'px'; od.style.fontSize = sf.toFixed(1) + 'px';
+  // 実際に並べて、はみ出していれば少しずつ縮める（動きの途中でも正しく測れるよう offset で測る）
+  const bad = () => lns(mn).concat(lns(od)).some(l => l.scrollHeight > l.parentNode.clientHeight + 1)
+    || [...kb.children].some(c => c !== lk && (c.offsetLeft < -1 || c.offsetLeft + c.offsetWidth > W + 1));
+  for (let i = 0; i < 20 && bad(); i++) { mf *= .96; sf *= .96; if (mn) mn.style.fontSize = mf.toFixed(1) + 'px'; od.style.fontSize = sf.toFixed(1) + 'px'; }
+  // 余った横幅を、本文とお題の間・右端に分けて、すき間を均等に
+  const used = (mn ? mn.offsetWidth : 0) + od.offsetWidth, free = Math.max(0, W - used - 2);
+  if (mn) { mn.style.marginRight = (free * .25).toFixed(1) + 'px'; mn.style.marginLeft = (free * .45).toFixed(1) + 'px'; }
+}
+window.addEventListener('resize', () => { if (!$('vPost').hidden) fitKuji(); });
+// ---- 自分の奉納の取り消し ----
+// 奉納するときに、このスマホだけが持つ「取り消し用の鍵」を作って一緒に送る。取り消すときは鍵を送り、受け取り側で一致した投稿を非表示にする
+function canDel() { return !!(D.conf && D.conf.post && D.conf.post.key && D.conf.like && D.conf.like.dev); }
+function newKey() { const a = new Uint8Array(20), c = 'abcdefghijklmnopqrstuvwxyz0123456789'; (window.crypto || window.msCrypto).getRandomValues(a); return Array.from(a, x => c[x % 36]).join(''); }
+function delSet() { return new Set(MYPOSTS.filter(m => m.del).map(m => m.text + '|' + m.no)); }
+function confirmDel(m) {
+  return new Promise(res => {
+    const ov = document.createElement('div'); ov.className = 'sheet';
+    ov.innerHTML = '<div class="sh-bg"></div><div class="sh-box" role="dialog" aria-modal="true" aria-label="奉納の取り消し">'
+      + '<div class="sh-t">この奉納を取り消しますか？</div><div class="sh-q">' + esc(m.text) + '</div>'
+      + '<p class="sh-n">取り消すと、みんなの一覧とRKKCSブースのモニターから消えます（反映まで1〜2分）。取り消した奉納は元に戻せません。</p>'
+      + '<button class="btn danger sh-ok">取り消す</button><button class="btn g sh-no">やめる</button></div>';
+    document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('on'));
+    const close = v => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 300); res(v); };
+    ov.querySelector('.sh-ok').onclick = () => close(true);
+    ov.querySelector('.sh-no').onclick = () => close(false);
+    ov.querySelector('.sh-bg').onclick = () => close(false);
+  });
+}
+async function delPost(ts) {
+  const m = MYPOSTS.find(x => x.ts === ts); if (!m || !m.key || m.del || !canDel()) return;
+  if (!(await confirmDel(m))) return;
+  const l = D.conf.like;
+  try { await sendForm(l.url, { [l.id]: 'del', [l.delta]: 'del', [l.dev]: m.key }); }
+  catch (e) { toast('送信できませんでした。通信状態を確認して、もう一度お試しください。'); return; }
+  m.del = Date.now(); store.set('xj3_myposts', MYPOSTS);
+  if (ARCH) ARCH = ARCH.filter(a => !(a.text === m.text && a.no === String(m.no)));
+  if (!REDUCE && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+  toast('取り消しました。\n1〜2分で一覧とモニターから消えます。');
+  if (!$('vDone').hidden) { $('delWrap').innerHTML = ''; nav({ v: 'mine' }, false); } else { renderMine(); render(); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { e.preventDefault(); e.stopPropagation(); delPost(Number(b.dataset.del)); } }, true);
+function count() { const n = $('txt').value.trim().length; $('cnt').textContent = n + ' / ' + MAX; $('cnt').classList.toggle('over', n > MAX); $('send').disabled = !n || n > MAX || !D.conf; }
+$('txt').addEventListener('input', count);
+let sending = false;
+/* ---- 連投対策（ページ側）。内容のチェックは受け取り側（社内のApps Script）だけで行います ----
+   ・NGワードや判定ルールを公開ページに置かないため（ルールを見て、すり抜け方を考えられないように）
+   ・内容に問題がある投稿も受け付けたうえで、社内で「非表示」として記録します */
+function checkText(t) {
+  if (MYPOSTS.some(m => m.text === t && !m.del)) return '同じXはすでに奉納しています。';
+  const now = Date.now(), last = MYPOSTS[0];
+  if (last && now - last.ts < 30e3) return '続けて奉納するときは、30秒ほど時間をおいてください。';
+  if (MYPOSTS.filter(m => now - m.ts < 3600e3).length >= 10) return '1時間に奉納できるのは10件までです。また後でお願いします。';
+  return '';
+}
+$('send').onclick = async () => {
+  const text = $('txt').value.replace(/\s+/g, ' ').trim();
+  if (sending || !text || text.length > MAX || !D.conf) return;
+  if (D.closed) { $('err').textContent = 'ただいま受付を停止しています。'; return; }
+  const ng = checkText(text);
+  if (ng) { $('err').textContent = ng; return; }
+  $('err').textContent = '';
+  sending = true; $('send').disabled = true; $('send').textContent = '奉納しています…';
+  try {
+    const c = D.conf.post; const dkey = canDel() ? newKey() : '';
+    const m0 = D.master.find(x => x.no === postNo) || {};
+    const anim = honoAnim(m0, text);                       // 送信と同時に「吸い込まれる」演出を始める
+    try { await sendForm(c.url, Object.assign({ [c.no]: postNo, [c.text]: text }, dkey ? { [c.key]: dkey } : {})); }
+    catch (e2) { anim.cancel(); throw e2; }
+    await anim.done;
+    const myTs = Date.now(); MYPOSTS.unshift(Object.assign({ no: postNo, text: text, ts: myTs }, dkey ? { key: dkey } : {})); MYPOSTS = MYPOSTS.slice(0, 100); store.set('xj3_myposts', MYPOSTS);
+    const m = D.master.find(x => x.no === postNo) || {}, sg = m.x === 'すごろく';
+    $('mineCard').innerHTML = '<div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x) + 'のX') + '</span><div class="q">' + esc(qOf(m)) + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div>';
+    $('delWrap').innerHTML = dkey ? '<button class="delone" data-del="' + myTs + '">この奉納を取り消す</button>' : '';
+    const lk2 = luckOf(m.odai);
+    $('luck').hidden = !lk2 || sg;
+    $('luck').innerHTML = lk2 ? '<div class="l1">第' + kan[Number(m.no)] + '番の運勢は</div><div class="l2">' + lk2 + '</div>' : '';
+    $('txt').value = '';
+    nav({ v: 'done' }, false);   // 投稿画面を完了画面に置き換える（戻るで二重投稿しないように）
+    anim.close();
+  } catch (err) {
+    $('err').textContent = '送信できませんでした。通信状態を確認して、もう一度お試しください。';
+  } finally { sending = false; $('send').textContent = '奉納する'; count(); }
+};
+
+/* ---- 奉納の演出：絵馬が鳥居の奥（社殿）へ吸い込まれる ---- */
+const HERO_W = 900, HERO_H = 1008, SHRINE = { x: 0.5, y: 0.665 };   // 鳥居の絵（hero.jpg）の中の、社殿の扉の位置
+function honoAnim(m, text) {
+  const wait = new Promise(r => setTimeout(r, 0));
+  if (REDUCE || !document.body.animate) return { done: wait, cancel() {}, close() {} };
+  const sg = m.x === 'すごろく';
+  const wrap = document.querySelector('.wrap');
+  const ov = document.createElement('div'); ov.id = 'hono';
+  ov.innerHTML = '<div class="hw"><div class="hh"><img class="hhero" src="hero.jpg?v=1222" alt=""></div>'
+    + '<div class="shime"><img src="shime_phone.webp" alt=""></div><h1>奉納しています</h1></div><div class="glow"></div>'
+    + '<div class="fly"><div class="ema"><div class="bd"><div class="hd"><span class="tag' + (sg ? ' sg' : '') + '">' + (sg ? 'すごろくのマス' : esc(m.x || '') + 'のX') + '</span><div class="q">' + esc(qOf(m)) + '</div></div><div class="a' + lenCls(text) + '">' + esc(text) + '</div></div></div></div>';
+  document.body.appendChild(ov); fitEma(ov);
+  const hero = ov.querySelector('.hhero'), fly = ov.querySelector('.fly'), glow = ov.querySelector('.glow'), head = ov.querySelector('.hw');
+  const anims = [];
+  let stopped = false;
+  const run = () => {
+    if (stopped) return;
+    // 社殿の位置（絵は横幅に合わせて表示し、下は切れることがある）
+    const r = hero.getBoundingClientRect(), sc = r.width / HERO_W;
+    const tx = r.left + r.width * SHRINE.x, ty = r.top + HERO_H * sc * SHRINE.y;
+    glow.style.left = tx + 'px'; glow.style.top = ty + 'px';
+    const f = fly.getBoundingClientRect();
+    const dx = tx - (f.left + f.width / 2), dy = ty - (f.top + f.height / 2);
+    anims.push(
+      wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }),
+      head.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out', fill: 'forwards' }),
+      fly.animate([
+        { transform: 'translateX(-50%) translateY(22vh) scale(.94)', opacity: 0 },
+        { transform: 'translateX(-50%) translateY(0) scale(1)', opacity: 1, offset: .22 },
+        { transform: 'translateX(-50%) translateY(-1.5vh) scale(1) rotate(-1deg)', opacity: 1, offset: .34 },
+        { transform: `translateX(calc(-50% + ${dx}px)) translateY(${dy}px) scale(.04) rotate(3deg)`, opacity: 0, filter: 'blur(1.5px)' }
+      ], { duration: 1550, easing: 'cubic-bezier(.5,0,.78,.4)', fill: 'forwards' }),
+      glow.animate([
+        { opacity: 0, transform: 'translate(-50%,-50%) scale(.5)' },
+        { opacity: .35, transform: 'translate(-50%,-50%) scale(.7)', offset: .55 },
+        { opacity: 1, transform: 'translate(-50%,-50%) scale(1.15)', offset: .9 },
+        { opacity: .85, transform: 'translate(-50%,-50%) scale(1)' }
+      ], { duration: 1750, easing: 'ease-out', fill: 'forwards' })
+    );
+  };
+  const ready = hero.complete ? Promise.resolve() : new Promise(r => { hero.onload = r; hero.onerror = r; setTimeout(r, 400); });
+  const done = ready.then(() => { run(); return Promise.all(anims.map(a => a.finished)); }).catch(() => {});
+  const cleanup = () => { anims.forEach(a => a.cancel()); };
+  const close = () => {
+    cleanup();                                                      // いつもの画面を、演出と入れ替わりに戻す
+    wrap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+    const a = ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' });
+    a.onfinish = () => ov.remove();
+  };
+  return { done, close, cancel() { stopped = true; cleanup(); ov.remove(); } };
+}
+function playStamp() {
+  const d = document.querySelector('#vDone .done'); if (!d) return;
+  d.classList.remove('play'); void d.offsetWidth; d.classList.add('play');
+  if (!REDUCE && navigator.vibrate) setTimeout(() => { try { navigator.vibrate(14); } catch (e) {} }, 340);
+}
+
+/* ---- データ読み込み ---- */
+async function load(first) {
+  const was = LOADED;
+  try {
+    const r = await fetch(DATA_URL + '?t=' + Math.floor(Date.now() / 20000), { cache: 'no-store' });   // 20秒ごとに同じURLにして、GitHub側のキャッシュを効かせる（アクセス集中対策）
+    const d = await r.json();
+    D.items.forEach(i => SEEN.set(i.id, i)); if (SEEN.size > 3000) SEEN.clear();
+    LOADED = true;
+    D = { conf: d.conf || null, closed: !!d.closed, master: d.master || [], items: (d.items || []) };
+    syncLiked();
+  } catch (e) {
+    if (!LOADED) setTimeout(() => load(false), 10000);   // まだ一度も読めていないときは、10秒後にもう一度
+  }
+  if (!first && !was && LOADED) { render_(history.state || stateFromUrl(), 0); return; }   // 読み込みに失敗していた画面を、読めたので作り直す
+  if (first) {
+    const st = stateFromUrl();
+    history.replaceState(st, '', location.href);
+    render_(st, 0);
+  } else if (!$('vMine').hidden) { renderMine();
+  } else if (!$('vList').hidden && !Object.keys(likeTimers).length) {
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+  }
+  if (!$('vPost').hidden) count();
+}
+load(true);
+setInterval(() => { if (document.visibilityState === 'visible') load(false); }, 60000);   // 画面を見ているときだけ、1分ごとに更新
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(false); });
+
+/* 光るXを静かに降らせる（数は控えめ・タップの邪魔をしない） */
+(function () {
+  const box = document.getElementById('snow'); if (!box) return;
+  const N = window.innerWidth < 560 ? 12 : 18;
+  for (let k = 0; k < N; k++) {
+    const s = document.createElement('span'); s.className = 'fx';
+    const size = 10 + Math.random() * 14, dur = 14 + Math.random() * 14;
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.fontSize = size + 'px';
+    s.style.setProperty('--o', (0.25 + Math.random() * 0.35).toFixed(2));
+    s.style.animationDuration = dur + 's';
+    s.style.animationDelay = (-Math.random() * dur) + 's';
+    const i = document.createElement('i'); i.textContent = 'X';
+    i.style.animationDuration = (3 + Math.random() * 3) + 's';
+    s.appendChild(i); box.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
