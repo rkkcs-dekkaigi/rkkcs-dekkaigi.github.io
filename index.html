@@ -353,7 +353,7 @@ header{overflow:hidden}
     <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
     <h1>みんなの探したX</h1>
     <div class="sub" id="sub">気になるXに♡を。<br>「このお題で奉納」から、あなたのXも奉納できます。</div>
-    <div class="views"><button class="view on" data-v="new">新しい順</button><button class="view" data-v="like">♥ いいね順</button><button class="view" data-go="mine">あなたの奉納</button><button class="sbtn" data-go="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>キーワードでXをさがす（例：決裁、会議）</span></button></div>
+    <div class="views"><button class="view on" data-v="new">新しい順</button><button class="view" data-v="like">♥ いいね順</button><button class="view" data-go="mine">あなたの奉納</button><button class="sbtn" data-go="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>キーワードでXを探す（例：決裁、会議）</span></button></div>
     <div class="promoTop"></div>
     <div class="tabs" id="tabs"></div>
     <div class="list" id="list"><div class="ld"><div class="ld-ema"></div><div class="ld-ema"></div><div class="ld-t"><i>X</i><i>X</i><i>X</i><span>絵馬を集めています</span></div></div></div>
@@ -375,14 +375,14 @@ header{overflow:hidden}
   <!-- さがす -->
   <section id="vSearch" hidden>
     <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
-    <h1>Xをさがす</h1>
+    <h1>Xを探す</h1>
     <div class="sub">キーワードでこれまでの奉納を探せます。</div>
-    <form class="sform" id="sForm" role="search"><label class="sin"><svg width="18" height="18" viewBox="0 0 24 24" style="color:#b08a60" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="sQ" type="search" maxlength="40" placeholder="例：決裁　会議" enterkeyhint="search" autocomplete="off" aria-label="キーワード"></label><button type="submit">さがす</button></form>
+    <form class="sform" id="sForm" role="search"><label class="sin"><svg width="18" height="18" viewBox="0 0 24 24" style="color:#b08a60" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="sQ" type="search" maxlength="40" placeholder="例：決裁　会議" enterkeyhint="search" autocomplete="off" aria-label="キーワード"></label><button type="submit">探す</button></form>
     <div class="chips" id="sChips"></div>
     <div class="sinfo" id="sInfo"></div>
     <div class="list" id="sList"></div>
     <button class="more" id="sMore" hidden>もっと見る</button>
-    <div class="note">一覧に出ていない古い奉納も含めて、表示中のすべての奉納からさがします。<br>スペースで区切ると、すべての言葉を含むXをさがします。</div>
+    <div class="note">一覧に出ていない古い奉納も含めて、表示中のすべての奉納から探します。<br>スペースで区切ると、すべての言葉を含むXを探します。</div>
     <button class="btn g" data-go="back">みんなの探したXに戻る</button>
   </section>
 
@@ -398,7 +398,7 @@ header{overflow:hidden}
   <section id="vPost" hidden>
     <h1>あなたのXを奉納</h1>
     <div class="kuji" id="kuji"></div>
-    <label class="lb" for="txt">あなたの探したX（5〜<span id="max">60</span>字）</label>
+    <label class="lb" for="txt">あなたの探したX（<span id="max">60</span>字まで）</label>
     <textarea id="txt" maxlength="200" placeholder=""></textarea>
     <div class="cnt" id="cnt">0 / 60</div>
     <button class="btn p" id="send">奉納する</button>
@@ -434,7 +434,7 @@ const XS = ['すべて', '制度', '組織', '業務', '風土', '文化'];   //
 const PAGE = 30;
 const SITE = location.origin + location.pathname;
 const LIKE_WAIT = 1500;   // ♡を押し終わってから送るまでの待ち時間（ミリ秒）。連打・取り消しはまとめて1回だけ送る
-let D = { conf: null, master: [], items: [] }, cur = 'すべて', sort = 'new', shown = PAGE, postNo = null, postFromList = false;
+let LOADED = false, D = { conf: null, master: [], items: [] }, cur = 'すべて', sort = 'new', shown = PAGE, postNo = null, postFromList = false;
 
 /* ---- 端末に保存（いいね・自分の奉納） ---- */
 const store = {
@@ -543,7 +543,8 @@ $('toList').onclick = e => { e.preventDefault(); nav({ v: 'list' }, true); };
 
 /* ---- いいね ---- */
 // 一覧（data.json）と検索用（all.json）のどちらからでも投稿を探す
-function findItem(id) { return D.items.find(i => i.id === id) || (ARCH && ARCH.find(i => i.id === id)); }
+const SEEN = new Map();   // 自動更新で一覧データから外れた投稿も、画面に出ている間は♡を押せるように覚えておく
+function findItem(id) { return D.items.find(i => i.id === id) || (ARCH && ARCH.find(i => i.id === id)) || SEEN.get(id); }
 function likeCount(it) {
   const s = LIKED[it.id], base = it.likes || 0;
   if (!s) return base;
@@ -669,6 +670,7 @@ function render() {
   if (sort === 'like') list = list.filter(i => !i.mine && likeCount(i) > 0).sort((a, b) => likeCount(b) - likeCount(a) || b.ts - a.ts);
   else list = list.slice().sort((a, b) => (b.mine - a.mine) || (b.ts - a.ts));
   const box = $('list');
+  if (!LOADED) { box.innerHTML = '<div class="empty">読み込めませんでした。<br>電波の良いところで、もう一度開いてください。</div>'; $('more').hidden = true; return; }
   if (!list.length) {
     box.innerHTML = '<div class="empty">' + (sort === 'like' ? 'まだ、いいねされたXはありません。<br>気になるXに♡を押してみてください。' : 'まだ奉納はありません。<br>最初のXを奉納しませんか？') + '</div>';
     $('more').hidden = true; return;
@@ -691,6 +693,7 @@ function onEmaClick(e) {
   if (toggleLike(id) === false) { toast('♡は1分間に5件までです。\n共感できるXを選んで押してください。'); return; }
   // 押したボタンだけを書き換える（一覧を作り直さないので、連打しても表示がずれない）
   const it = findItem(id), on = isLiked(id);
+  if (!it) return;
   b.classList.toggle('on', on);
   b.innerHTML = '<span class="h">' + (on ? '♥' : '♡') + '</span><span class="n">' + likeCount(it) + '</span>';
   // やわらかなタッチ：押すとふわっと膨らむ（取り消しは小さく戻るだけ）
@@ -738,7 +741,7 @@ function doSearch(q, keep) {
 }
 function renderSearch() {
   const box = $('sList');
-  box.innerHTML = sHits.length ? sHits.slice(0, sShown).map(it => emaHTML(it, 999)).join('') : '<div class="empty">ほかの言葉でもさがしてみてください。<br>見つからなければ、あなたが最初の奉納者に。</div>';
+  box.innerHTML = sHits.length ? sHits.slice(0, sShown).map(it => emaHTML(it, 999)).join('') : '<div class="empty">ほかの言葉でも探してみてください。<br>見つからなければ、あなたが最初の奉納者に。</div>';
   fitEma(box);
   $('sMore').hidden = sHits.length <= sShown;
 }
@@ -757,6 +760,11 @@ $('pick').addEventListener('click', e => { const b = e.target.closest('button[da
 
 function openPost(no, fromList) {
   const m = D.master.find(x => x.no === String(Number(no)));
+  if (!m && !LOADED) {   // QRから開いたが、まだ読み込めていない：画面はそのままで、読めたらおみくじを出す
+    postNo = String(Number(no)); postFromList = !!fromList; $('backList').hidden = !fromList;
+    $('kuji').innerHTML = '<div style="writing-mode:horizontal-tb;padding:48px 0;font:700 14px/1.8 var(--sans);text-align:center">読み込めませんでした。<br>電波の良いところで、<br>もう一度開いてください。</div>';
+    show('vPost'); count(); return;
+  }
   if (!m) { nav({ v: 'list' }, false); return; }
   postNo = m.no; postFromList = !!fromList;
   $('backList').hidden = !fromList;   // QRから来た人は、ほかのお題・一覧へは移動できない
@@ -995,14 +1003,18 @@ function playStamp() {
 
 /* ---- データ読み込み ---- */
 async function load(first) {
+  const was = LOADED;
   try {
     const r = await fetch(DATA_URL + '?t=' + Math.floor(Date.now() / 20000), { cache: 'no-store' });   // 20秒ごとに同じURLにして、GitHub側のキャッシュを効かせる（アクセス集中対策）
     const d = await r.json();
+    D.items.forEach(i => SEEN.set(i.id, i)); if (SEEN.size > 3000) SEEN.clear();
+    LOADED = true;
     D = { conf: d.conf || null, closed: !!d.closed, master: d.master || [], items: (d.items || []) };
     syncLiked();
   } catch (e) {
-    if (first) $('list').innerHTML = '<div class="empty">読み込めませんでした。<br>しばらくしてから、もう一度開いてください。</div>';
+    if (!LOADED) setTimeout(() => load(false), 10000);   // まだ一度も読めていないときは、10秒後にもう一度
   }
+  if (!first && !was && LOADED) { render_(history.state || stateFromUrl(), 0); return; }   // 読み込みに失敗していた画面を、読めたので作り直す
   if (first) {
     const st = stateFromUrl();
     history.replaceState(st, '', location.href);
