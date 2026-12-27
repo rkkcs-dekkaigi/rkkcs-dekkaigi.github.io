@@ -666,7 +666,7 @@ function renderMine() {
     return { id: 'p' + m.ts, mine: Date.now() - m.ts < 3 * 3600e3, gone: Date.now() - m.ts >= 3 * 3600e3, no: m.no, x: ms.x || '', odai: ms.odai || '', text: m.text, ts: m.ts, likes: 0, dk: !!m.key };
   });
   const total = list.reduce((a, i) => a + (i.mine || i.gone ? 0 : likeCount(i)), 0);
-  $('mineSub').innerHTML = total ? 'もらった♥の合計 <b>' + total + '</b>' : '';
+  $('mineSub').innerHTML = '';   // 「もらった♥の合計」は出さない（12/27）
   const box = $('mineList');
   if (!list.length) { box.innerHTML = '<div class="empty">まだ奉納していません。<br>このスマホで奉納したXが、ここに並びます。</div>'; return; }
   box.innerHTML = list.map(it => {
@@ -749,7 +749,7 @@ function trendWords(list) {
       if (w.length >= 2 && !TR_STOP.has(w) && !seen.has(w)) { seen.add(w); cnt[w] = (cnt[w] || 0) + 1; }
     }
   });
-  return Object.entries(cnt).filter(([w, n]) => n >= 3).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, 8);
+  return Object.entries(cnt).filter(([w, n]) => n >= 3).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, 5);
 }
 // 全角・半角、カタカナ・ひらがな、大文字・小文字の違いをそろえる
 const fold = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
@@ -767,8 +767,8 @@ async function loadArch() {
 }
 async function openSearch() {
   // 社内（Apps Script）で数えたものがあればそれを使う（全員に同じものが出る。除外した言葉も消える）。古い版のときだけスマホで数える
-  const chipsHTML = () => { const tr = D.trend ? D.trend.filter(x => Array.isArray(x) && x.length === 2).slice(0, 8) : (ARCH ? trendWords(ARCH) : []);
-    return tr.length >= 4 ? '<div class="clab">よく奉納されている言葉</div>' + tr.map(([w, n]) => '<button type="button" class="chip" data-q="' + esc(w) + '">' + esc(w) + '<span class="cn">' + esc(String(n)) + '</span></button>').join('')
+  const chipsHTML = () => { const tr = D.trend ? D.trend.filter(x => Array.isArray(x) && x.length === 2).slice(0, 5) : (ARCH && ARCH.length > 50 ? trendWords(ARCH) : []);   // 5つまで。奉納が50件を超えるまでは出さない
+    return tr.length >= 4 ? '<div class="clab">トレンド奉納ワード</div>' + tr.map(([w, n]) => '<button type="button" class="chip" data-q="' + esc(w) + '">' + esc(w) + '<span class="cn">' + esc(String(n)) + '</span></button>').join('')
       : CHIPS.map(c => '<button type="button" class="chip" data-q="' + esc(c) + '">' + esc(c) + '</button>').join(''); };
   $('sChips').innerHTML = chipsHTML();
   if (!sLast) { $('sInfo').textContent = ''; $('sList').innerHTML = ''; $('sMore').hidden = true; }
