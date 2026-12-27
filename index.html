@@ -768,7 +768,7 @@ async function loadArch() {
 async function openSearch() {
   // 社内（Apps Script）で数えたものがあればそれを使う（全員に同じものが出る。除外した言葉も消える）。古い版のときだけスマホで数える
   const chipsHTML = () => { const tr = D.trend ? D.trend.filter(x => Array.isArray(x) && x.length === 2).slice(0, 5) : (ARCH && ARCH.length > 50 ? trendWords(ARCH) : []);   // 5つまで。奉納が50件を超えるまでは出さない
-    return tr.length >= 4 ? '<div class="clab">トレンド奉納ワード</div>' + tr.map(([w, n]) => '<button type="button" class="chip" data-q="' + esc(w) + '">' + esc(w) + '<span class="cn">' + esc(String(n)) + '</span></button>').join('')
+    return tr.length >= 4 ? '<div class="clab">トレンド奉納ワード</div>' + tr.map(([w, n]) => '<button type="button" class="chip" data-q="' + esc(w) + '">' + esc(w) + '</button>').join('')
       : CHIPS.map(c => '<button type="button" class="chip" data-q="' + esc(c) + '">' + esc(c) + '</button>').join(''); };
   $('sChips').innerHTML = chipsHTML();
   if (!sLast) { $('sInfo').textContent = ''; $('sList').innerHTML = ''; $('sMore').hidden = true; }
