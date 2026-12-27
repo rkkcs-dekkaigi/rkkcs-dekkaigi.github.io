@@ -339,6 +339,24 @@ header{overflow:hidden}
   .kuji.open,.kuji.open *,.done.play #luck,.ema.rv{animation:none!important;opacity:1!important;transform:none!important}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+
+/* おみくじを選ぶ：番号だけの札（2列×5段） */
+.pick.nums{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.pick.nums button{position:relative;height:auto;aspect-ratio:4/1;min-height:72px;padding:0 30px;text-align:center;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:18px;writing-mode:horizontal-tb;white-space:nowrap;
+  background:#fff;color:var(--mag);border:0;border-radius:4px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--mag),0 8px 20px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.pick.nums button .ks{writing-mode:horizontal-tb;font:900 10px/1.5 var(--sans);letter-spacing:.08em;color:#fff;background:var(--mag);padding:1px 9px;border-radius:999px}
+.pick.nums button .xc{position:absolute;width:13px;height:13px;font:800 8px/13px var(--sans);color:#fff;background:var(--mag);text-align:center;font-style:normal}
+.pick.nums button .xc.a{left:5px;top:5px}.pick.nums button .xc.b{right:5px;top:5px}.pick.nums button .xc.c{left:5px;bottom:5px}.pick.nums button .xc.d{right:5px;bottom:5px}
+.pick.nums button .kl{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pick.nums button .km{writing-mode:horizontal-tb;font:normal clamp(17px,5.6vw,22px)/1 var(--brush);letter-spacing:.1em;color:var(--mag)}
+.pick.nums button .kn{writing-mode:horizontal-tb;font:normal clamp(28px,9.6vw,38px)/1 var(--brush);letter-spacing:.06em;color:var(--mag)}
+.pick.nums button:active{transform:scale(.97)}
+.pick.nums button.draw{animation:kujiDraw .42s ease}
+@keyframes kujiDraw{0%{transform:rotate(0)}20%{transform:rotate(-5deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-2deg) scale(1.03)}100%{transform:scale(1.05);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.pick.nums button.draw{animation:none}}
+/* 探す：よく奉納されている言葉 */
+.chips .clab{flex-basis:100%;font:700 12px var(--sans);color:#fdeedf;opacity:.85;margin-bottom:-2px}
+.chip .cn{margin-left:4px;font-size:11px;opacity:.75}
 </style>
 </head>
 <body>
@@ -351,7 +369,7 @@ header{overflow:hidden}
   <!-- 一覧 -->
   <section id="vList">
     <div class="shime"><img src="shime_phone.webp" width="1400" height="394" alt=""></div>
-    <h1>みんなの探したX</h1>
+    <h1>みんなの落としたX</h1>
     <div class="sub" id="sub">気になるXに♡を。<br>「このお題で奉納」から、あなたのXも奉納できます。</div>
     <div class="views"><button class="view on" data-v="new">新しい順</button><button class="view" data-v="like">♥ いいね順</button><button class="view" data-go="mine">あなたの奉納</button><button class="sbtn" data-go="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>キーワードでXを探す（例：決裁、会議）</span></button></div>
     <div class="promoTop"></div>
@@ -369,7 +387,7 @@ header{overflow:hidden}
     <div class="sub" id="mineSub"></div>
     <div class="list" id="mineList"></div>
     <div class="note">この端末のブラウザに記録しています。別のスマホやブラウザで奉納したXは表示されません。<br>新しい奉納と♡は、1〜2分ほどで反映されます。</div>
-    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+    <button class="btn g" data-go="back">みんなの落としたXに戻る</button>
   </section>
 
   <!-- さがす -->
@@ -383,28 +401,28 @@ header{overflow:hidden}
     <div class="list" id="sList"></div>
     <button class="more" id="sMore" hidden>もっと見る</button>
     <div class="note">一覧に出ていない古い奉納も含めて、表示中のすべての奉納から探します。<br>スペースで区切ると、すべての言葉を含むXを探します。</div>
-    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+    <button class="btn g" data-go="back">みんなの落としたXに戻る</button>
   </section>
 
-  <!-- お題を選ぶ -->
+  <!-- おみくじを選ぶ -->
   <section id="vPick" hidden>
-    <h1>お題を選ぶ</h1>
-    <div class="sub">こたえたいお題を選んでください</div>
-    <div class="pick" id="pick"></div>
-    <button class="btn g" data-go="back">みんなの探したXに戻る</button>
+    <h1>おみくじを選ぶ</h1>
+    <div class="sub">気になる番号を選ぶと、おみくじが開きます</div>
+    <div class="pick nums" id="pick"></div>
+    <button class="btn g" data-go="back">みんなの落としたXに戻る</button>
   </section>
 
   <!-- 投稿 -->
   <section id="vPost" hidden>
     <h1>あなたのXを奉納</h1>
     <div class="kuji" id="kuji"></div>
-    <label class="lb" for="txt">あなたの探したX（<span id="max">60</span>字まで）</label>
+    <label class="lb" for="txt">あなたの落としたX（<span id="max">60</span>字まで）</label>
     <textarea id="txt" maxlength="200" placeholder=""></textarea>
     <div class="cnt" id="cnt">0 / 60</div>
     <button class="btn p" id="send">奉納する</button>
     <div class="err" id="err"></div>
     <div class="note">お名前・メールアドレス・電話番号など、個人が特定できる内容は書かないでください。<br>不適切な内容は表示されないことがあります。</div>
-    <button class="btn g" id="backList" data-go="pick" hidden>お題一覧に戻る</button>
+    <button class="btn g" id="backList" data-go="pick" hidden>おみくじ一覧に戻る</button>
   </section>
 
   <!-- 奉納完了 -->
@@ -415,7 +433,7 @@ header{overflow:hidden}
       <p>奉納ありがとうございました。<br>あなたのXは、まもなくRKKCSブースのモニターに<br>絵馬として並びます。</p>
       <div class="list" id="mineCard" style="margin-top:16px;text-align:left"></div>
       <div id="delWrap"></div>
-      <a class="btn p" id="toList" href="#">みんなの探したXを見る</a>
+      <a class="btn p" id="toList" href="#">みんなの落としたXを見る</a>
       <button class="btn g" data-go="mine">あなたの奉納を見る</button>
     </div>
   </section>
@@ -623,7 +641,7 @@ function reveal() {
 }
 new MutationObserver(() => reveal()).observe(document.body, { childList: true, subtree: true });
 function lenCls(t) { const n = String(t || '').length; return n > 36 ? ' l2' : n > 20 ? ' l1' : ''; }
-const PROMO = '<button class="promo" data-go="pick"><span class="p2">ほかのお題でもXを奉納</span><span class="p3">お題を選ぶ ›</span></button>';
+const PROMO = '<button class="promo" data-go="pick"><span class="p2">ほかのお題でもXを奉納</span><span class="p3">おみくじを選ぶ ›</span></button>';
 function emaHTML(it, i) {
   const sg = it.x === 'すごろく', lk = likeCount(it), on = isLiked(it.id);
   const rk = sort === 'like' && i < 10 ? '<div class="rank' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</div>' : '';
@@ -707,7 +725,32 @@ $('sList').addEventListener('click', onEmaClick);
 
 /* ---- さがす（表示中のすべての奉納から。検索用データは開いたときだけ読み込む） ---- */
 let ARCH = null, archAt = 0, sHits = [], sShown = PAGE, sLast = '';
-const CHIPS = ['決裁', '会議', 'ハンコ', '前例', '調整', '紙', '引き継ぎ', '手入力'];
+const CHIPS = ['決裁', '会議', 'ハンコ', '前例', '調整', '紙', '引き継ぎ', '手入力'];   // 奉納が少ないうちの候補
+/* よく奉納されている言葉（トレンド）を、これまでの奉納から自動で拾う
+   ・漢字のまとまり（2〜6字）とカタカナの言葉（3字以上）を数える。1つの奉納で同じ言葉は1回
+   ・「一番」「自分」など、どの奉納にも出てくる言葉は数えない
+   ・3件以上の奉納に出てきた言葉が4つ以上そろったら表示。そろわないうちは上の候補を出す */
+const TR_STOP = new Set(('一番 自分 必要 大変 簡単 結構 普通 相当 非常 絶対 最初 最近 全然 色々 様々 本来 当然 実は 結局 今後 以前 以外 是非 一緒 一応 場合 時間 毎回 全部 本当 最後 一度 一日 一つ 何度 実際 結局 部分 以上 以下 今日 明日 昨日 毎日 今年 去年 来年 前回 今回 次回 担当 内容 状態 確認 対応 結果 理由 方法 意味 予定 気持 相手 皆 全員 誰 何 今 他 方 事 時 人 前 後 中 上 下 外 先 次 '
+  + '投稿 奉納 番号 お題 大吉 大大吉 特大吉 中吉 小吉 吉 凶 大凶 神社 テスト ください ない ある する なる できる いる みたい とか など こと もの ため よう それ これ あれ どれ').split(' '));
+function trendWords(list) {
+  const cnt = {};
+  list.forEach(it => {
+    const t = String(it.text || '').normalize('NFKC'), seen = new Set();
+    const re = /[一-龥々〆ヵヶ]+|[ァ-ヴー]{3,}/g; let m;
+    while ((m = re.exec(t))) {
+      let w = m[0].replace(/^ー+|ー+$/g, '');
+      const prev = t[m.index - 1] || '', next = t[m.index + m[0].length] || '';
+      if (/^[一-龥]/.test(w)) {
+        if (/[0-9]/.test(prev) && /^[回件人枚個日年月時分円部通社課週歳度台本名]/.test(w)) w = w.slice(1);   // 「5回書いた」の「回」などを外す
+        if (next === 'し' && /^(?:[一-龥ァ-ヴがをはにのもでとや、。！？!?\s]|$)/.test(t.slice(m.index + m[0].length + 1, m.index + m[0].length + 2))) w += 'し';   // 「根回し会議」の「根回し」
+        else if (/[ぁ-ゖ]/.test(next) && !/[がをにはでともへやのかなだ]|[しすさせ]/.test(next)) w = w.slice(0, -1);   // 「書いた」「使う」など動詞の漢字を外す（「印刷して」は残す）
+        if (w.length > 6) continue;
+      }
+      if (w.length >= 2 && !TR_STOP.has(w) && !seen.has(w)) { seen.add(w); cnt[w] = (cnt[w] || 0) + 1; }
+    }
+  });
+  return Object.entries(cnt).filter(([w, n]) => n >= 3).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, 8);
+}
 // 全角・半角、カタカナ・ひらがな、大文字・小文字の違いをそろえる
 const fold = t => String(t || '').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
 async function loadArch() {
@@ -723,10 +766,15 @@ async function loadArch() {
   }
 }
 async function openSearch() {
-  $('sChips').innerHTML = CHIPS.map(c => '<button type="button" class="chip" data-q="' + esc(c) + '">' + esc(c) + '</button>').join('');
+  // 社内（Apps Script）で数えたものがあればそれを使う（全員に同じものが出る。除外した言葉も消える）。古い版のときだけスマホで数える
+  const chipsHTML = () => { const tr = D.trend ? D.trend.filter(x => Array.isArray(x) && x.length === 2).slice(0, 8) : (ARCH ? trendWords(ARCH) : []);
+    return tr.length >= 4 ? '<div class="clab">よく奉納されている言葉</div>' + tr.map(([w, n]) => '<button type="button" class="chip" data-q="' + esc(w) + '">' + esc(w) + '<span class="cn">' + esc(String(n)) + '</span></button>').join('')
+      : CHIPS.map(c => '<button type="button" class="chip" data-q="' + esc(c) + '">' + esc(c) + '</button>').join(''); };
+  $('sChips').innerHTML = chipsHTML();
   if (!sLast) { $('sInfo').textContent = ''; $('sList').innerHTML = ''; $('sMore').hidden = true; }
   if (!ARCH) { $('sList').innerHTML = loadingHTML('これまでの奉納を探しています', 0); $('sMore').hidden = true; }
   await loadArch();
+  $('sChips').innerHTML = chipsHTML();   // 奉納を読み込んだら、よく奉納されている言葉に差し替える
   if (!sLast) $('sList').innerHTML = '';
   if (sLast) doSearch(sLast, true);
 }
@@ -753,10 +801,16 @@ $('sMore').onclick = () => { sShown += PAGE; renderSearch(); };
 function buildPick() {
   $('pick').innerHTML = D.master.map(m => {
     const sg = m.x === 'すごろく';
-    return '<button data-no="' + esc(m.no) + '"><small>' + (sg ? 'X探しすごろく　ゴール' : '第' + kan[Number(m.no)] + '番　' + esc(m.x) + 'のX') + '</small>' + esc(subOf(m.odai)) + (luckOf(m.odai) ? '<span class="pl">' + luckOf(m.odai) + '</span>' : '') + '</button>';
-  }).join('') || loadingHTML('お題を用意しています');
+    // 番号だけを見せる（中身は開いてからのお楽しみ）
+    return '<button data-no="' + esc(m.no) + '" aria-label="第' + kan[Number(m.no)] + '番のおみくじ"><i class="xc a">X</i><i class="xc b">X</i><i class="xc c">X</i><i class="xc d">X</i><span class="kl"><span class="ks">RKKCS X神社</span><span class="km">Xみくじ</span></span><span class="kn">第' + kan[Number(m.no)] + '番</span></button>';
+  }).join('') || loadingHTML('おみくじを用意しています');
 }
-$('pick').addEventListener('click', e => { const b = e.target.closest('button[data-no]'); if (b) nav({ v: 'post', no: b.dataset.no, fl: true }, true); });
+$('pick').addEventListener('click', e => {
+  const b = e.target.closest('button[data-no]'); if (!b || b.classList.contains('draw')) return;
+  if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e2) {} }
+  b.classList.add('draw');   // 選んだ札を少し揺らしてから開く
+  setTimeout(() => { b.classList.remove('draw'); nav({ v: 'post', no: b.dataset.no, fl: true }, true); }, REDUCE ? 0 : 420);
+});
 
 function openPost(no, fromList) {
   const m = D.master.find(x => x.no === String(Number(no)));
@@ -780,7 +834,7 @@ function openPost(no, fromList) {
   requestAnimationFrame(() => fitKuji());   // 画面を表示してから大きさを測る
   const kj = $('kuji'); kj.classList.remove('open'); void kj.offsetWidth; kj.classList.add('open');
   if (lk && !REDUCE && navigator.vibrate) setTimeout(() => { try { navigator.vibrate(10); } catch (e) {} }, 700);
-  $('txt').placeholder = sg ? '例：決裁のハンコが7個必要。1回休み／会議が一つ減った。2マス進む' : 'あなたの探したXを、ひとことで';
+  $('txt').placeholder = sg ? '例：決裁のハンコが7個必要。1回休み／会議が一つ減った。2マス進む' : 'あなたの落としたXを、ひとことで';
   if ($('txt').dataset.no !== m.no) { $('txt').value = ''; $('txt').dataset.no = m.no; }
   count(); $('err').textContent = '';
   show('vPost');
@@ -1009,7 +1063,7 @@ async function load(first) {
     const d = await r.json();
     D.items.forEach(i => SEEN.set(i.id, i)); if (SEEN.size > 3000) SEEN.clear();
     LOADED = true;
-    D = { conf: d.conf || null, closed: !!d.closed, master: d.master || [], items: (d.items || []) };
+    D = { conf: d.conf || null, closed: !!d.closed, master: d.master || [], items: (d.items || []), trend: Array.isArray(d.trend) ? d.trend : null };   // trend：社内で数えた「よく奉納されている言葉」
     syncLiked();
   } catch (e) {
     if (!LOADED) setTimeout(() => load(false), 10000);   // まだ一度も読めていないときは、10秒後にもう一度
